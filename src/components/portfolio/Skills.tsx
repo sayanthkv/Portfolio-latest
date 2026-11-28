@@ -22,10 +22,10 @@ export function Skills() {
         </Reveal>
       </div>
 
-      <div className="mt-16 border-t border-border md:mt-24">
+      <div className="mt-14 border-t border-border md:mt-20">
         {skillGroups.map((g, gi) => (
           <Reveal key={g.label} delay={gi * 0.04}>
-            <div className="group/row grid gap-4 border-b border-border py-7 md:grid-cols-12 md:py-9">
+            <div className="group/row grid gap-3 border-b border-border py-5 md:grid-cols-12 md:items-baseline md:py-6">
               <div className="flex items-baseline gap-3 md:col-span-4">
                 <span className="font-display text-xs text-muted-foreground transition-colors duration-300 group-hover/row:text-foreground">
                   {String(gi + 1).padStart(2, "0")}
@@ -33,10 +33,10 @@ export function Skills() {
                 <h3 className="label-caps text-foreground/90">{g.label}</h3>
               </div>
 
-              <ul className="group/list flex flex-wrap items-baseline gap-x-3 gap-y-1 md:col-span-8">
+              <ul className="group/list flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 md:col-span-8">
                 {g.items.map((s, i) => (
-                  <li key={s} className="flex items-baseline gap-3">
-                    <span className="group/item relative inline-grid cursor-default select-none items-baseline text-xl tracking-tight sm:text-2xl md:text-[2.2rem] md:leading-tight">
+                  <li key={s} className="flex items-baseline gap-2.5">
+                    <span className="group/item relative inline-grid cursor-default select-none items-baseline text-lg tracking-tight sm:text-xl md:text-2xl md:leading-snug">
                       {/* 1. Layout anchor: locks exact width/height so siblings never shift */}
                       <span
                         aria-hidden
@@ -62,7 +62,7 @@ export function Skills() {
                     {i < g.items.length - 1 && (
                       <span
                         aria-hidden
-                        className="font-serif text-xl italic text-border transition-opacity duration-300 group-hover/list:opacity-50 md:text-3xl"
+                        className="font-serif text-lg italic text-border transition-opacity duration-300 group-hover/list:opacity-50 md:text-xl"
                       >
                         /
                       </span>

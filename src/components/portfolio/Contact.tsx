@@ -1,9 +1,21 @@
-import { ArrowUpRight, Download, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Download, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 import { LineReveal, Reveal } from "./motion";
 
 export function Contact() {
   const year = new Date().getFullYear();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback ignored if clipboard permission is unavailable
+    }
+  };
 
   return (
     <footer id="contact" className="w-full overflow-hidden bg-ink text-ink-foreground">
@@ -27,6 +39,14 @@ export function Contact() {
                 Send an Email
                 <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:rotate-45" />
               </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 rounded-full border border-ink-border px-5 py-3 label-caps text-[0.625rem] text-ink-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-foreground/10"
+              >
+                {copied ? <Check className="size-3.5 text-emerald-400" /> : <Copy className="size-3.5" />}
+                {copied ? "Copied!" : "Copy Email"}
+              </button>
               <a
                 href={profile.resumePdf}
                 download="Sayanth_KV_Resume.pdf"
@@ -42,9 +62,19 @@ export function Contact() {
         <div className="mt-20 grid gap-10 border-t border-ink-border pt-10 sm:grid-cols-2 md:mt-28 md:grid-cols-4">
           <div>
             <p className="label-caps text-[0.6rem] text-ink-muted">Email</p>
-            <a href={`mailto:${profile.email}`} className="mt-3 block break-all text-sm text-ink-foreground hover:underline">
-              {profile.email}
-            </a>
+            <div className="mt-3 flex items-center gap-2.5">
+              <a href={`mailto:${profile.email}`} className="break-all text-sm text-ink-foreground hover:underline">
+                {profile.email}
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                aria-label="Copy email address"
+                className="inline-flex shrink-0 items-center justify-center rounded-md border border-ink-border p-1.5 text-ink-muted transition-colors hover:border-ink-foreground/40 hover:text-ink-foreground"
+              >
+                {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
+              </button>
+            </div>
           </div>
           <div>
             <p className="label-caps text-[0.6rem] text-ink-muted">Phone / WhatsApp</p>

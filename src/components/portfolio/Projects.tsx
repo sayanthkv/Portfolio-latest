@@ -3,25 +3,54 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   CheckCircle2,
-  FolderGit2,
   Github,
   Plus,
 } from "lucide-react";
-import { archiveProjects, profile, projects, type Project } from "@/data/portfolio";
+import { archiveProjects, projects, type Project, type ProjectTier } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { LineReveal, Reveal, SectionLabel } from "./motion";
 import { FlagshipVisual, EditorialProjectVisual } from "./ProjectVisual";
 
+type TierFilter = "All" | ProjectTier;
+
 export function Projects() {
-  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [tierFilter, setTierFilter] = useState<TierFilter>("All");
+  const [showMoreProjects, setShowMoreProjects] = useState(false);
+
+  const flagshipCount = projects.filter((p) => p.tier === "Flagship").length;
+  const coreCount = projects.filter((p) => p.tier === "Core").length;
+  const archiveCount = archiveProjects.length;
+  const totalCount = projects.length + archiveCount;
+
+  const visibleProjects =
+    tierFilter === "All"
+      ? projects
+      : tierFilter === "Archive"
+        ? []
+        : projects.filter((p) => p.tier === tierFilter);
+
+  const showArchiveList = tierFilter === "All" || tierFilter === "Archive";
+
+  const filterTabs: { id: TierFilter; label: string; count: number }[] = [
+    { id: "All", label: "All Projects", count: totalCount },
+    { id: "Flagship", label: "Flagship", count: flagshipCount },
+    { id: "Core", label: "Core", count: coreCount },
+    { id: "Archive", label: "Archive", count: archiveCount },
+  ];
 
   return (
-    <section id="projects" className="relative w-full overflow-hidden py-24 md:py-36">
+    <section
+      id="projects"
+      className="relative w-full overflow-hidden border-t border-foreground/15 bg-background py-20 md:py-32"
+    >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20">
         {/* Editorial Section Header */}
-        <div className="grid gap-8 border-b border-foreground/15 pb-14 md:grid-cols-12 md:pb-20">
+        <div className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-12 md:pb-16">
           <Reveal className="md:col-span-3 md:pt-3">
-            <SectionLabel>Selected work</SectionLabel>
+            <SectionLabel>Projects</SectionLabel>
+            <p className="mt-2 font-mono text-xs text-muted-foreground">
+              Flagship · Core · Archive
+            </p>
           </Reveal>
 
           <div className="md:col-span-9">
@@ -37,143 +66,141 @@ export function Projects() {
             />
             <Reveal delay={0.15}>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                Full-stack MERN applications engineered around role-based access control, atomic
-                database integrity, and clean production interfaces.
+                Production-grade MERN platforms, AI/RAG codebase intelligence tools, real-time
+                recruitment pipelines, and interactive WebGL engineering organized across Flagship,
+                Core, and Archive tiers.
               </p>
+            </Reveal>
+
+            {/* Tier Filter Pills */}
+            <Reveal delay={0.2}>
+              <div
+                className="mt-7 flex flex-wrap items-center gap-2"
+                role="group"
+                aria-label="Filter projects by tier"
+              >
+                {filterTabs.map((tab) => {
+                  const active = tierFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setTierFilter(tab.id)}
+                      className={cn(
+                        "label-caps inline-flex items-center gap-2 rounded-full px-4 py-2 text-[0.625rem] tracking-[0.14em] transition-all duration-300",
+                        active
+                          ? "bg-foreground text-background"
+                          : "border border-foreground/15 bg-background text-muted-foreground hover:border-foreground/30 hover:text-foreground",
+                      )}
+                    >
+                      <span>{tab.label}</span>
+                      <span
+                        className={cn(
+                          "font-mono text-[0.6rem]",
+                          active ? "text-background/75" : "text-muted-foreground/70",
+                        )}
+                      >
+                        ({tab.count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </Reveal>
           </div>
         </div>
 
-        {/* Featured Projects List (Zero Empty White Space) */}
-        <div className="divide-y divide-foreground/15">
-          {projects.map((project, index) => (
-            <BalancedProjectEntry
-              key={project.id}
-              project={project}
-              reversed={index % 2 === 1}
-            />
-          ))}
-        </div>
+        {/* Featured Projects List: Flagship full-width + Core 3-column bento grid */}
+        {(() => {
+          const flagshipProjects = visibleProjects.filter((p) => p.tier === "Flagship");
+          const coreProjects = visibleProjects.filter((p) => p.tier === "Core");
 
-        {/* Expandable Project Archive Section */}
-        <div className="border-t border-foreground/15 pt-14 md:pt-20">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="label-caps text-[0.625rem] tracking-[0.2em] text-muted-foreground">
-                Archive Index ({projects.length + archiveProjects.length} Total Builds)
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
-                Additional full-stack systems &amp;{" "}
-                <span className="serif-em font-normal">collaborative builds.</span>
-              </h3>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                aria-expanded={showAllProjects}
-                aria-controls="more-projects-archive"
-                onClick={() => setShowAllProjects((prev) => !prev)}
-                className="label-caps inline-flex items-center gap-2.5 rounded-full bg-foreground px-6 py-3 text-[0.625rem] font-medium tracking-[0.14em] text-background transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                <Plus
-                  className={cn(
-                    "size-3.5 transition-transform duration-300",
-                    showAllProjects && "rotate-45",
-                  )}
-                />
-                {showAllProjects
-                  ? "Collapse Archive"
-                  : `View All Projects (+${archiveProjects.length})`}
-              </button>
-
-              <a
-                href={`${profile.github}?tab=repositories`}
-                target="_blank"
-                rel="noreferrer"
-                className="label-caps group inline-flex items-center gap-2 rounded-full border border-foreground/20 bg-background px-5 py-3 text-[0.625rem] font-medium tracking-[0.14em] text-foreground transition-colors duration-300 hover:bg-secondary"
-              >
-                <FolderGit2 className="size-3.5" />
-                GitHub Repositories
-                <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
-
-          <AnimatePresence initial={false}>
-            {showAllProjects && (
-              <motion.div
-                id="more-projects-archive"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden"
-              >
-                <ol className="mt-10 divide-y divide-foreground/12 border-y border-foreground/12">
-                  {archiveProjects.map((item) => (
-                    <li
-                      key={item.id}
-                      className="group grid items-center gap-4 py-6 transition-colors hover:bg-secondary/40 sm:px-3 md:grid-cols-12"
-                    >
-                      <div className="flex items-baseline gap-4 md:col-span-4">
-                        <span className="font-mono text-xs text-muted-foreground">
-                          [{item.number}]
-                        </span>
-                        <div>
-                          <h4 className="font-display text-xl font-medium tracking-tight text-foreground">
-                            {item.title}
-                          </h4>
-                          <span className="label-caps text-[0.58rem] text-muted-foreground">
-                            {item.category}
-                          </span>
-                        </div>
-                      </div>
-
-                      <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm md:col-span-5">
-                        {item.summary}
-                        <span className="mt-2 flex flex-wrap gap-1.5">
-                          {item.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full border border-foreground/12 px-2 py-0.5 font-mono text-[0.625rem] text-foreground/75"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </span>
-                      </p>
-
-                      <div className="flex flex-wrap items-center gap-2 md:col-span-3 md:justify-end">
-                        {item.liveUrl && (
-                          <a
-                            href={item.liveUrl}
-                            target={item.liveUrl.startsWith("http") ? "_blank" : undefined}
-                            rel="noreferrer"
-                            className="label-caps group/btn inline-flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-2 text-[0.6rem] text-background transition-transform duration-300 hover:-translate-y-0.5"
-                          >
-                            Live Demo
-                            <ArrowUpRight className="size-3 transition-transform duration-300 group-hover/btn:rotate-45" />
-                          </a>
-                        )}
-                        <a
-                          href={item.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="label-caps group/btn inline-flex items-center gap-1.5 rounded-full border border-foreground/20 bg-background px-3.5 py-2 text-[0.6rem] text-foreground transition-colors hover:bg-secondary"
-                        >
-                          <Github className="size-3" />
-                          GitHub
-                          <ArrowUpRight className="size-3 transition-transform duration-300 group-hover/btn:rotate-45" />
-                        </a>
-                      </div>
-                    </li>
+          return (
+            <>
+              {flagshipProjects.length > 0 && (
+                <div className="divide-y divide-foreground/15">
+                  {flagshipProjects.map((project, index) => (
+                    <BalancedProjectEntry
+                      key={project.id}
+                      project={project}
+                      reversed={index % 2 === 1}
+                    />
                   ))}
-                </ol>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                </div>
+              )}
+
+              {coreProjects.length > 0 && (
+                <div
+                  className={cn(
+                    "py-14 md:py-20",
+                    flagshipProjects.length > 0 && "border-t border-foreground/15",
+                  )}
+                >
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="label-caps text-[0.625rem] tracking-[0.2em] text-muted-foreground">
+                      Core Engineering Builds ({coreProjects.length})
+                    </span>
+                  </div>
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {coreProjects.map((project) => (
+                      <CoreProjectCard key={project.id} project={project} />
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          );
+        })()}
+
+        {/* More Projects (Simple Heading + Toggle Button) */}
+        {showArchiveList && (
+          <div className="border-t border-foreground/15 pt-12 md:pt-16">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h3 className="font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                More Projects
+              </h3>
+
+              {tierFilter !== "Archive" && (
+                <button
+                  type="button"
+                  aria-expanded={showMoreProjects}
+                  aria-controls="more-projects-list"
+                  onClick={() => setShowMoreProjects((prev) => !prev)}
+                  className="label-caps inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-[0.625rem] font-medium tracking-[0.14em] text-background transition-transform duration-300 hover:-translate-y-0.5"
+                >
+                  <Plus
+                    className={cn(
+                      "size-3.5 transition-transform duration-300",
+                      showMoreProjects && "rotate-45",
+                    )}
+                  />
+                  {showMoreProjects
+                    ? "Show Less"
+                    : `More Projects (+${archiveProjects.length})`}
+                </button>
+              )}
+            </div>
+
+            <AnimatePresence initial={false}>
+              {(tierFilter === "Archive" || showMoreProjects) && (
+                <motion.div
+                  id="more-projects-list"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    {archiveProjects.map((item) => (
+                      <CoreProjectCard key={item.id} project={item} />
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -193,7 +220,7 @@ function BalancedProjectEntry({
   const tabs: { id: DetailTab; label: string }[] = [
     { id: "overview", label: "Overview" },
     { id: "architecture", label: "Architecture" },
-    ...(project.portals ? [{ id: "portals" as const, label: "Portals (3)" }] : []),
+    ...(project.portals ? [{ id: "portals" as const, label: `Portals (${project.portals.length})` }] : []),
   ];
 
   return (
@@ -201,10 +228,20 @@ function BalancedProjectEntry({
       {/* Full-Width Project Header Row */}
       <Reveal className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end md:pb-10">
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
+            <span
+              className={cn(
+                "label-caps rounded-full px-3 py-0.5 text-[0.6rem] tracking-[0.16em]",
+                project.tier === "Flagship"
+                  ? "bg-foreground text-background"
+                  : "border border-foreground/20 text-foreground",
+              )}
+            >
+              {project.tier}
+            </span>
             <span className="label-caps rounded-full border border-foreground/15 px-3 py-0.5 text-[0.6rem] tracking-[0.16em] text-muted-foreground">
-              {project.flagship ? "Flagship Build · MERN" : project.category}
+              {project.category}
             </span>
           </div>
 
@@ -226,13 +263,14 @@ function BalancedProjectEntry({
           {project.links.map((l) => {
             const isPrimary = l.label.trim().toLowerCase() === "live demo";
             const isGithub = l.label.trim().toLowerCase().includes("github");
+            const isExternal = l.isExternal ?? l.href.startsWith("http");
 
             return (
               <a
                 key={l.label}
                 href={l.href}
-                target="_blank"
-                rel="noreferrer"
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noreferrer" : undefined}
                 className={cn(
                   "group inline-flex items-center gap-2 rounded-full px-5 py-2.5 label-caps text-[0.625rem] transition-all duration-300 hover:-translate-y-0.5",
                   isPrimary
@@ -358,20 +396,29 @@ function BalancedProjectEntry({
             )}
 
             {activeTab === "portals" && project.portals && (
-              <div className="space-y-3">
+              <div className="space-y-2.5">
                 {project.portals.map((portal) => (
                   <div
                     key={portal.name}
                     className="rounded-xl border border-foreground/10 bg-secondary/40 p-3.5"
                   >
-                    <h4 className="font-display text-xs font-semibold text-foreground sm:text-sm">
-                      {portal.name}
-                    </h4>
-                    <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                      {portal.features.slice(0, 4).map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <span className="text-foreground/40">·</span>
-                          <span>{f}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-display text-xs font-semibold text-foreground sm:text-sm">
+                        {portal.name}
+                      </h4>
+                      {portal.badge && (
+                        <span className="rounded-full border border-foreground/15 bg-background px-2 py-0.5 font-mono text-[0.58rem] text-muted-foreground">
+                          {portal.badge}
+                        </span>
+                      )}
+                    </div>
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {portal.features.map((f) => (
+                        <li
+                          key={f}
+                          className="rounded-md border border-foreground/10 bg-background/80 px-2 py-0.5 text-[0.68rem] text-foreground/80"
+                        >
+                          {f}
                         </li>
                       ))}
                     </ul>
@@ -400,5 +447,115 @@ function BalancedProjectEntry({
         </Reveal>
       </div>
     </article>
+  );
+}
+
+function CoreProjectCard({ project }: { project: Project }) {
+  const [tab, setTab] = useState<"overview" | "architecture">("overview");
+
+  return (
+    <Reveal className="flex h-full flex-col justify-between rounded-2xl border border-foreground/12 bg-card p-5 transition-colors hover:border-foreground/25 sm:p-6">
+      <div>
+        {/* Top Meta Row */}
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
+            <span className="label-caps rounded-full border border-foreground/15 px-2.5 py-0.5 text-[0.55rem] tracking-[0.14em] text-foreground">
+              {project.tier}
+            </span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            {project.links.map((l) => {
+              const isGithub = l.label.trim().toLowerCase().includes("github");
+              const isExternal = l.isExternal ?? l.href.startsWith("http");
+              return (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noreferrer" : undefined}
+                  aria-label={`${project.title} ${l.label}`}
+                  className="inline-flex items-center gap-1 rounded-full border border-foreground/15 bg-background px-2.5 py-1 label-caps text-[0.55rem] text-foreground transition-colors hover:bg-secondary"
+                >
+                  {isGithub && <Github className="size-3" />}
+                  {l.label.trim()}
+                  <ArrowUpRight className="size-3" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Title & Subtitle (fixed height so all cards align horizontally) */}
+        <div className="mt-4 min-h-[3.75rem]">
+          <h3 className="truncate font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+            {project.title}
+          </h3>
+          <p className="serif-em mt-0.5 truncate text-base text-muted-foreground sm:text-lg">
+            {project.subtitle}
+          </p>
+        </div>
+
+        {/* Compact Preview */}
+        <div className="mt-4">
+          <EditorialProjectVisual project={project} />
+        </div>
+
+        {/* Compact Tab Switcher */}
+        <div className="mt-5 flex gap-5 border-b border-foreground/10">
+          {(["overview", "architecture"] as const).map((id) => {
+            const active = tab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setTab(id)}
+                className={cn(
+                  "relative pb-2 label-caps text-[0.6rem] tracking-[0.14em] transition-colors",
+                  active
+                    ? "font-semibold text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {id === "overview" ? "Overview" : "Highlights"}
+                {active && (
+                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-foreground" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-3.5 min-h-[5.5rem] text-xs leading-relaxed text-muted-foreground">
+          {tab === "overview" ? (
+            <p>{project.overview}</p>
+          ) : (
+            <ul className="space-y-2">
+              {project.engineeringHighlights.slice(0, 3).map((h, i) => {
+                const [title] = h.split(":");
+                return (
+                  <li key={i} className="flex items-start gap-2 text-foreground/85">
+                    <CheckCircle2 className="mt-0.5 size-3 shrink-0 text-emerald-600" />
+                    <span>{title}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
+      </div>
+
+      {/* Stack Pills */}
+      <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-foreground/10 pt-4" aria-label="Technologies">
+        {project.technologies.map((t) => (
+          <li
+            key={t}
+            className="rounded-full border border-foreground/12 bg-secondary/50 px-2 py-0.5 font-mono text-[0.6rem] text-foreground/85"
+          >
+            {t}
+          </li>
+        ))}
+      </ul>
+    </Reveal>
   );
 }

@@ -16,28 +16,42 @@ export function Experience() {
             />
             <Reveal delay={0.15}>
               <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Academic foundation in computer applications paired with practical full-stack
-                internship experience in MERN stack development.
+                Academic foundation in computer applications paired with hands-on internship
+                experience in full-stack MERN and front-end development.
               </p>
             </Reveal>
           </div>
         </div>
 
-        <ol className="md:col-span-7">
+        <ol className="relative border-l border-foreground/15 pl-6 sm:pl-8 md:col-span-7">
           {journey.map((j, i) => (
             <Reveal
               as="li"
-              key={j.title}
+              key={`${j.title}-${j.place}`}
               delay={i * 0.1}
-              className="group relative border-t border-foreground/15 pb-14 pt-8 last:pb-0"
+              className="group relative border-t border-foreground/15 pb-12 pt-8 first:border-t-0 first:pt-2 last:pb-2"
             >
-              <span className="absolute -top-px left-0 h-px w-0 bg-foreground transition-all duration-700 group-hover:w-full" />
-              <div className="flex items-center justify-between">
-                <span className="label-caps text-xs font-semibold text-muted-foreground">{j.kind}</span>
+              {/* Timeline dot */}
+              <span
+                aria-hidden
+                className="absolute -left-[29px] top-9 size-2.5 rounded-full border-2 border-secondary bg-foreground/40 transition-colors duration-300 group-first:top-3 group-hover:bg-foreground sm:-left-[37px]"
+              />
+              <span className="absolute -top-px left-0 h-px w-0 bg-foreground transition-all duration-700 group-first:hidden group-hover:w-full" />
+
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <span className="label-caps text-xs font-semibold text-muted-foreground">
+                    {j.kind}
+                  </span>
+                  <span className="rounded-full border border-foreground/15 bg-background px-2.5 py-0.5 font-mono text-[0.625rem] text-foreground/80">
+                    {j.period}
+                  </span>
+                </div>
                 <span className="font-display text-sm text-muted-foreground">
                   ({String(i + 1).padStart(2, "0")})
                 </span>
               </div>
+
               <h3 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight sm:text-3xl md:text-4xl">
                 {j.title}
               </h3>

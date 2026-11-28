@@ -1,21 +1,50 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Mail, Menu, X } from "lucide-react";
 import { navLinks, profile } from "@/data/portfolio";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>("");
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      if (window.scrollY < 160) setActiveHref("");
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.25, 0.5] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -27,6 +56,13 @@ export function Nav() {
 
   return (
     <>
+      {/* Subtle top viewport scroll progress hairline */}
+      <motion.div
+        style={{ scaleX, transformOrigin: "0%" }}
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[55] h-[2px] bg-emerald-400/80"
+      />
+
       <motion.header
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
@@ -53,17 +89,30 @@ export function Nav() {
           </a>
 
           <ul className="hidden items-center gap-7 md:flex">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="group relative label-caps text-[0.625rem] text-ink-muted transition-colors duration-300 hover:text-ink-foreground"
-                >
-                  {l.label}
-                  <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-ink-foreground transition-transform duration-500 group-hover:scale-x-100" />
-                </a>
-              </li>
-            ))}
+            {navLinks.map((l) => {
+              const isActive = activeHref === l.href;
+              return (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className={`group relative label-caps text-[0.625rem] transition-colors duration-300 ${
+                      isActive ? "text-ink-foreground" : "text-ink-muted hover:text-ink-foreground"
+                    }`}
+                  >
+                    {l.label}
+                    {isActive ? (
+                      <motion.span
+                        layoutId="nav-active-indicator"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute -bottom-1.5 left-0 h-px w-full bg-emerald-400"
+                      />
+                    ) : (
+                      <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-ink-foreground transition-transform duration-500 group-hover:scale-x-100" />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <div className="flex items-center gap-1">
