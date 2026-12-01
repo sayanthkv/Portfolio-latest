@@ -67,7 +67,7 @@ export async function sendContactNotification({ name, email, message }) {
   const resendKey = (process.env.RESEND_API_KEY || "").trim();
   const user = (process.env.EMAIL_USER || "").trim();
   const pass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "");
-  const to = (process.env.NOTIFY_EMAIL || user || "Sayanthsajeev363@gmail.com").trim();
+  const to = (process.env.NOTIFY_EMAIL || user || "sayanthsajeev363@gmail.com").trim().toLowerCase();
 
   // Prefer HTTPS-based Resend API (works on Render free tier where SMTP ports are blocked)
   if (resendKey) {
