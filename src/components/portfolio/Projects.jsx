@@ -50,14 +50,14 @@ export function Projects({
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20">
         {/* Editorial Section Header */}
         <div className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-12 md:pb-16">
-          <Reveal className="md:col-span-3 md:pt-3">
+          <Reveal className="min-w-0 md:col-span-3 md:pt-3">
             <SectionLabel>Projects</SectionLabel>
             <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">
               Flagship · Core · Archive
             </p>
           </Reveal>
 
-          <div className="md:col-span-9">
+          <div className="min-w-0 md:col-span-9">
             <LineReveal
               as="h2"
               className="font-display text-[2.2rem] font-normal leading-[1.03] tracking-[-0.03em] sm:text-5xl md:text-6xl lg:text-[4.2rem]"
@@ -284,7 +284,7 @@ function BalancedProjectEntry({ project, reversed = false }) {
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <Reveal
           className={cn(
-            "lg:col-span-7",
+            "min-w-0 lg:col-span-7",
             reversed ? "lg:order-2" : "lg:order-1",
           )}
         >
@@ -298,7 +298,7 @@ function BalancedProjectEntry({ project, reversed = false }) {
         <Reveal
           delay={0.1}
           className={cn(
-            "flex flex-col justify-between lg:col-span-5",
+            "flex min-w-0 flex-col justify-between lg:col-span-5",
             reversed ? "lg:order-1" : "lg:order-2",
           )}
         >
@@ -442,8 +442,8 @@ function CoreProjectCard({ project }) {
   const [tab, setTab] = useState("overview");
 
   return (
-    <Reveal className="flex h-full flex-col justify-between rounded-2xl border border-foreground/12 bg-card p-5 transition-colors hover:border-foreground/25 sm:p-6">
-      <div>
+    <Reveal className="flex h-full w-full min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-foreground/12 bg-card p-4 transition-colors hover:border-foreground/25 sm:p-6">
+      <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
@@ -451,7 +451,7 @@ function CoreProjectCard({ project }) {
               {project.tier}
             </span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             {project.links.map((l) => {
               const isGithub = l.label.trim().toLowerCase().includes("github");
               const isExternal = l.isExternal ?? l.href.startsWith("http");

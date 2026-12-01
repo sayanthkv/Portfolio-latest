@@ -15,7 +15,7 @@ import {
 
 export function BrowserFrame({ children, label, url }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-foreground/12 bg-card shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14)]">
+    <div className="w-full min-w-0 overflow-hidden rounded-2xl border border-foreground/12 bg-card shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14)]">
       <div className="flex items-center justify-between gap-2 border-b border-foreground/8 bg-secondary/80 px-3 py-2.5 sm:px-4">
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="size-2 rounded-full bg-foreground/25" />
@@ -24,7 +24,7 @@ export function BrowserFrame({ children, label, url }) {
         </div>
         <div className="flex min-w-0 items-center gap-2 rounded-full border border-foreground/10 bg-background px-2.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground sm:px-3.5 sm:text-[0.625rem]">
           <span className="size-1.5 shrink-0 rounded-full bg-emerald-500" />
-          <span className="max-w-[140px] truncate sm:max-w-[260px]">{url || label}</span>
+          <span className="max-w-[130px] truncate sm:max-w-[260px]">{url || label}</span>
         </div>
         <div className="w-4 shrink-0 sm:w-8" />
       </div>
@@ -307,8 +307,8 @@ export function EditorialProjectVisual({ project }) {
   const isDarkPreview = project.id === "personal-portfolio" || !project.image;
 
   return (
-    <div className="group w-full">
-      <div className="transition-transform duration-700 ease-out group-hover:-translate-y-1">
+    <div className="group w-full min-w-0">
+      <div className="min-w-0 transition-transform duration-700 ease-out group-hover:-translate-y-1">
         <BrowserFrame
           label={`${project.title} — ${project.type}`}
           url={displayUrl}
@@ -332,11 +332,11 @@ export function EditorialProjectVisual({ project }) {
           </div>
         </BrowserFrame>
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3 px-1">
-        <span className="label-caps truncate text-[0.6rem] tracking-[0.16em] text-muted-foreground">
+      <div className="mt-3 flex min-w-0 items-center justify-between gap-3 px-1">
+        <span className="label-caps min-w-0 truncate text-[0.6rem] tracking-[0.16em] text-muted-foreground">
           Fig. {project.number} — {project.type}
         </span>
-        <span className="shrink-0 font-mono text-[0.625rem] text-muted-foreground">
+        <span className="max-w-[45%] shrink-0 truncate font-mono text-[0.625rem] text-muted-foreground">
           {displayUrl}
         </span>
       </div>
