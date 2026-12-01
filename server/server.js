@@ -10,16 +10,17 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 app.use(
   cors({
     origin: (origin, cb) => {
-      if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+      const normalized = origin ? origin.replace(/\/$/, "") : "";
+      if (!normalized || allowedOrigins.includes("*") || allowedOrigins.includes(normalized)) {
         return cb(null, true);
       }
-      return cb(new Error("Not allowed by CORS"));
+      return cb(new Error(`Not allowed by CORS: ${origin}`));
     },
   }),
 );

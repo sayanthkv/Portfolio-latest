@@ -1,17 +1,22 @@
 import nodemailer from "nodemailer";
 
 export async function sendContactNotification({ name, email, message }) {
-  const user = process.env.EMAIL_USER;
-  const pass = process.env.EMAIL_PASS;
-  const to = process.env.NOTIFY_EMAIL || user;
+  const user = (process.env.EMAIL_USER || "").trim();
+  const pass = (process.env.EMAIL_PASS || "").replace(/\s+/g, "");
+  const to = (process.env.NOTIFY_EMAIL || user).trim();
 
   if (!user || !pass || !to) {
     console.warn("EMAIL_USER / EMAIL_PASS not configured; skipping email notification.");
-    return false;
+    return { sent: false, reason: "Email credentials not configured" };
   }
 
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    family: 4,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
     auth: { user, pass },
   });
 
@@ -32,7 +37,7 @@ export async function sendContactNotification({ name, email, message }) {
     `,
   });
 
-  return true;
+  return { sent: true };
 }
 
 function escapeHtml(str) {
