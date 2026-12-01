@@ -22,10 +22,15 @@ router.post("/", async (req, res, next) => {
     const saved = await ContactMessage.create({ name, email, message });
 
     let emailSent = false;
+    let emailError = null;
     try {
       const result = await sendContactNotification({ name, email, message });
       emailSent = Boolean(result?.sent);
+      if (!emailSent && result?.reason) {
+        emailError = result.reason;
+      }
     } catch (mailErr) {
+      emailError = mailErr.message;
       console.error("Failed to send contact email notification:", mailErr);
     }
 
@@ -33,6 +38,7 @@ router.post("/", async (req, res, next) => {
       ok: true,
       id: saved._id,
       emailSent,
+      ...(emailError ? { emailError } : {}),
       message: "Message received. Thank you for reaching out!",
     });
   } catch (err) {

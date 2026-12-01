@@ -25,6 +25,9 @@ export function Contact({ profile = defaultProfile }) {
     setStatus({ state: "submitting", text: "" });
     try {
       const res = await submitContactMessage(form);
+      if (res.emailSent === false && res.emailError) {
+        console.warn("Contact saved to DB, but email failed:", res.emailError);
+      }
       setStatus({ state: "success", text: res.message || "Message sent!" });
       setForm({ name: "", email: "", message: "" });
     } catch (err) {
