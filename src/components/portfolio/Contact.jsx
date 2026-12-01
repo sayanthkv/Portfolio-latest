@@ -89,7 +89,7 @@ export function Contact({ profile = defaultProfile }) {
                   placeholder="Your name"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-sm text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none"
+                  className="w-full rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-base text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none sm:text-sm"
                 />
                 <input
                   type="email"
@@ -97,7 +97,7 @@ export function Contact({ profile = defaultProfile }) {
                   placeholder="Your email"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-sm text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none"
+                  className="w-full rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-base text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none sm:text-sm"
                 />
                 <textarea
                   rows={3}
@@ -105,7 +105,7 @@ export function Contact({ profile = defaultProfile }) {
                   placeholder="Tell me about your project or role..."
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-                  className="w-full resize-none rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-sm text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none"
+                  className="w-full resize-none rounded-xl border border-ink-border bg-ink px-3.5 py-2.5 text-base text-ink-foreground placeholder:text-ink-muted/60 focus:border-ink-foreground/50 focus:outline-none sm:text-sm"
                 />
               </div>
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
