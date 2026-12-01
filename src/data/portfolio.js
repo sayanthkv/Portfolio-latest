@@ -1,6 +1,3 @@
-// All portfolio content lives here, separate from the UI components.
-// Configured for Sayanth KV — MERN Stack Developer
-
 export const profile = {
   name: "Sayanth KV",
   wordmark: "SAYANTH.KV",
@@ -23,37 +20,9 @@ export const navLinks = [
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
-] as const;
+];
 
-export type ProjectLink = {
-  label: string;
-  href: string;
-  isExternal?: boolean;
-};
-
-export type ProjectTier = "Flagship" | "Core" | "Archive";
-
-export type Project = {
-  id: string;
-  number: string;
-  tier: ProjectTier;
-  title: string;
-  category: string;
-  subtitle: string;
-  type: string;
-  overview: string;
-  description: string;
-  image?: string;
-  displayUrl?: string;
-  technologies: string[];
-  portals?: { name: string; badge?: string; features: string[] }[];
-  features: string[];
-  engineeringHighlights: string[];
-  links: ProjectLink[];
-  flagship?: boolean;
-};
-
-export const projects: Project[] = [
+export const projects = [
   {
     id: "softroniics-sms",
     number: "01",
@@ -275,29 +244,30 @@ export const projects: Project[] = [
     image: "/projects/portfolio.png",
     displayUrl: "sayanthkv.dev",
     overview:
-      "Editorial developer showcase built with React, TypeScript, Tailwind CSS, Framer Motion, and custom WebGL2 GLSL fragment shaders.",
+      "Editorial developer showcase built with MERN stack, Tailwind CSS, Framer Motion, and custom WebGL2 GLSL fragment shaders.",
     description:
-      "Designed around a minimalist dark-slate and emerald token system with custom WebGL components (LightTunnel.tsx) featuring Strict Mode context lifecycle management, tiered project architecture, and masked LineReveal typography.",
+      "Designed around a minimalist dark-slate and emerald token system with custom WebGL components (LightTunnel.jsx) featuring Strict Mode context lifecycle management, tiered project architecture, and masked LineReveal typography.",
     technologies: [
+      "MongoDB",
+      "Express.js",
       "React",
-      "TypeScript",
+      "Node.js",
       "Tailwind CSS",
       "Framer Motion",
       "WebGL2",
-      "GLSL Shaders",
     ],
     features: [
-      "Custom WebGL2 LightTunnel.tsx shader with mouse interaction & click surge",
+      "Custom WebGL2 LightTunnel shader with mouse interaction & click surge",
       "React Strict Mode-safe WebGL context, buffer & animation frame cleanup",
       "Tiered project showcase (Flagship, Core, Archive) with interactive tabs",
       "Custom Framer Motion LineReveal, ImageReveal & smooth loader transition",
-      "Editorial dark-slate and emerald design token system",
+      "Express + MongoDB backend serving portfolio content & contact messages",
     ],
     engineeringHighlights: [
       "Custom GLSL Shader Pipeline: Renders procedural light cables, depth fog, and interactive pointer steering at 60fps in WebGL2.",
       "Strict Mode Lifecycle Safety: Properly disposes WebGL programs, VAOs, buffers, and ResizeObserver listeners on unmount.",
       "Motion Choreography: Coordinates Framer Motion AnimatePresence loader melting seamlessly into the dark hero canvas.",
-      "Modular Content Architecture: Separates structured portfolio data cleanly from presentational and shader components.",
+      "MERN Content & Contact API: Express & MongoDB persistence for portfolio data and visitor contact submissions.",
     ],
     links: [
       { label: "Live Demo", href: "#top" },
@@ -306,7 +276,7 @@ export const projects: Project[] = [
   },
 ];
 
-export const archiveProjects: Project[] = [
+export const archiveProjects = [
   {
     id: "fragranzia",
     number: "06",
@@ -411,15 +381,7 @@ export const skillGroups = [
   },
 ];
 
-export type ArchitecturePractice = {
-  number: string;
-  domain: string;
-  title: string;
-  summary: string;
-  highlights: string[];
-};
-
-export const architecturePractices: ArchitecturePractice[] = [
+export const architecturePractices = [
   {
     number: "01",
     domain: "Concurrency & Integrity",
@@ -449,7 +411,7 @@ export const architecturePractices: ArchitecturePractice[] = [
     domain: "API Engineering",
     title: "Modular REST APIs & Centralized Error Handling",
     summary:
-      "Structured Express 5 controller pipelines with server-side validation, deterministic HTTP status codes, and centralized error handling middleware.",
+      "Structured Express controller pipelines with server-side validation, deterministic HTTP status codes, and centralized error handling middleware.",
     highlights: ["Modular Route Architecture", "Error Boundary Middleware", "Clean Response Schemas"],
   },
   {

@@ -11,14 +11,26 @@ import { Experience } from "./components/portfolio/Experience";
 import { Philosophy } from "./components/portfolio/Philosophy";
 import { Contact } from "./components/portfolio/Contact";
 import { usePhysicsPlayground } from "./hooks/usePhysicsPlayground";
+import { fetchPortfolioData } from "./lib/api";
+import * as fallbackData from "./data/portfolio";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [playMode, setPlayMode] = useState(false);
   const [showInstructions, setShowInstructions] = useState(false);
   const [blackout, setBlackout] = useState(false);
+  const [portfolio, setPortfolio] = useState({
+    profile: fallbackData.profile,
+    projects: fallbackData.projects,
+    archiveProjects: fallbackData.archiveProjects,
+    skillGroups: fallbackData.skillGroups,
+    architecturePractices: fallbackData.architecturePractices,
+    journey: fallbackData.journey,
+    philosophyQuote: fallbackData.philosophyQuote,
+    aboutContent: fallbackData.aboutContent,
+    stackMarquee: fallbackData.stackMarquee,
+  });
 
-  // Start zero-G physics once user clicks "Start Playing" inside the instruction modal
   usePhysicsPlayground(playMode && !showInstructions);
 
   useEffect(() => {
@@ -26,9 +38,19 @@ export default function App() {
       window.history.scrollRestoration = "manual";
     }
     window.scrollTo(0, 0);
+
+    fetchPortfolioData()
+      .then((data) => {
+        if (data && data.projects) {
+          setPortfolio((prev) => ({ ...prev, ...data }));
+        }
+      })
+      .catch(() => {
+        // Keep initial bundle data if API is offline during local preview
+      });
   }, []);
 
- useEffect(() => {
+  useEffect(() => {
     if (isLoading || playMode) {
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
@@ -50,16 +72,15 @@ export default function App() {
     }
 
     if (window.scrollY < 40) {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      window.scrollTo({ top: 0, behavior: "instant" });
       setPlayMode(true);
       setShowInstructions(true);
       return;
     }
 
-    // Scrolled down -> fade to black, jump to top LightTunnel, fade in with instruction modal
     setBlackout(true);
     window.setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      window.scrollTo({ top: 0, behavior: "instant" });
       setPlayMode(true);
       setShowInstructions(true);
       window.requestAnimationFrame(() => {
@@ -70,9 +91,8 @@ export default function App() {
 
   return (
     <>
-      {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
+      {isLoading && <Loader profile={portfolio.profile} onComplete={() => setIsLoading(false)} />}
 
-      {/* Blackout curtain when transitioning from lower sections back to top LightTunnel */}
       <div
         aria-hidden="true"
         className={`pointer-events-none fixed inset-0 z-[70] bg-ink transition-opacity duration-400 ease-out ${
@@ -80,7 +100,6 @@ export default function App() {
         }`}
       />
 
-      {/* Play Mode Instruction Modal */}
       {playMode && showInstructions && (
         <div
           role="dialog"
@@ -175,17 +194,28 @@ export default function App() {
       )}
 
       <div className={isLoading ? "h-[100dvh] overflow-hidden" : ""}>
-        <Nav playMode={playMode} onTogglePlayMode={handleTogglePlayMode} />
+        <Nav
+          playMode={playMode}
+          onTogglePlayMode={handleTogglePlayMode}
+          profile={portfolio.profile}
+        />
         <main>
-          <Hero />
-          <About />
-          <Projects />
-          <Engineering />
-          <Skills />
-          <Experience />
-          <Philosophy />
+          <Hero profile={portfolio.profile} />
+          <About
+            profile={portfolio.profile}
+            stackMarquee={portfolio.stackMarquee}
+            aboutContent={portfolio.aboutContent}
+          />
+          <Projects
+            projects={portfolio.projects}
+            archiveProjects={portfolio.archiveProjects}
+          />
+          <Engineering architecturePractices={portfolio.architecturePractices} />
+          <Skills skillGroups={portfolio.skillGroups} />
+          <Experience journey={portfolio.journey} />
+          <Philosophy philosophyQuote={portfolio.philosophyQuote} />
         </main>
-        <Contact />
+        <Contact profile={portfolio.profile} />
       </div>
     </>
   );

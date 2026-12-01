@@ -1,15 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { profile } from "@/data/portfolio";
+import { profile as defaultProfile } from "@/data/portfolio";
 import { LineReveal } from "./motion";
 import LightTunnel from "./LightTunnel";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.22, 1, 0.36, 1];
 
-const identityVariants: Variants = {
+const identityVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
@@ -20,7 +20,7 @@ const identityVariants: Variants = {
   },
 };
 
-const fadeUpVariants: Variants = {
+const fadeUpVariants = {
   hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
@@ -29,8 +29,8 @@ const fadeUpVariants: Variants = {
   },
 };
 
-export function Hero() {
-  const ref = useRef<HTMLElement>(null);
+export function Hero({ profile = defaultProfile }) {
+  const ref = useRef(null);
   const reduce = useReducedMotion();
 
   return (
@@ -104,7 +104,7 @@ export function Hero() {
           variants={identityVariants}
           initial={reduce ? "visible" : "hidden"}
           animate="visible"
-          className="pointer-events-auto mx-auto my-auto flex flex-col items-center py-8 text-center"
+          className="pointer-events-auto mx-auto my-auto flex flex-col items-center py-6 text-center sm:py-8"
         >
           <motion.span
             variants={fadeUpVariants}
@@ -135,7 +135,7 @@ export function Hero() {
               as="h1"
               animateOnMount
               baseDelay={0.35}
-              className="font-display text-[2.5rem] font-medium leading-[0.95] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]"
+              className="font-display text-[2.25rem] font-medium leading-[0.95] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-[4.6rem] xl:text-[5.2rem]"
               lines={[
                 <>I don&apos;t just write code.</>,
                 <>

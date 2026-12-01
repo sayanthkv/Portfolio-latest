@@ -1,7 +1,7 @@
-import { journey } from "@/data/portfolio";
+import { journey as defaultJourney } from "@/data/portfolio";
 import { LineReveal, Reveal, SectionLabel } from "./motion";
 
-export function Experience() {
+export function Experience({ journey = defaultJourney }) {
   return (
     <section id="experience" className="w-full bg-secondary">
       <div className="grid w-full gap-14 px-6 py-24 sm:px-10 md:grid-cols-12 md:px-14 md:py-36 lg:px-20">
@@ -31,7 +31,6 @@ export function Experience() {
               delay={i * 0.1}
               className="group relative border-t border-foreground/15 pb-12 pt-8 first:border-t-0 first:pt-2 last:pb-2"
             >
-              {/* Timeline dot */}
               <span
                 aria-hidden
                 className="absolute -left-[29px] top-9 size-2.5 rounded-full border-2 border-secondary bg-foreground/40 transition-colors duration-300 group-first:top-3 group-hover:bg-foreground sm:-left-[37px]"

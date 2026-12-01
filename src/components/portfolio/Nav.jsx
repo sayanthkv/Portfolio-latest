@@ -3,17 +3,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Mail, Menu, RotateCcw, Sparkles, X } from "lucide-react";
-import { navLinks, profile } from "@/data/portfolio";
+import { navLinks, profile as defaultProfile } from "@/data/portfolio";
 
-interface NavProps {
-  playMode?: boolean;
-  onTogglePlayMode?: () => void;
-}
-
-export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
+export function Nav({ playMode = false, onTogglePlayMode, profile = defaultProfile }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState<string>("");
+  const [activeHref, setActiveHref] = useState("");
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
@@ -32,7 +27,7 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
     const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
     const elements = sectionIds
       .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => Boolean(el));
+      .filter(Boolean);
 
     if (elements.length === 0) return;
 
@@ -65,7 +60,6 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
 
   return (
     <>
-      {/* Subtle top viewport scroll progress hairline */}
       <motion.div
         style={{ scaleX, transformOrigin: "0%" }}
         aria-hidden="true"

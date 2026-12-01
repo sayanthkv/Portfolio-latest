@@ -1,7 +1,7 @@
-import { skillGroups } from "@/data/portfolio";
+import { skillGroups as defaultSkillGroups } from "@/data/portfolio";
 import { LineReveal, Reveal, SectionLabel } from "./motion";
 
-export function Skills() {
+export function Skills({ skillGroups = defaultSkillGroups }) {
   return (
     <section id="skills" className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-36">
       <div className="grid gap-8 md:grid-cols-12">
@@ -37,20 +37,12 @@ export function Skills() {
                 {g.items.map((s, i) => (
                   <li key={s} className="flex items-baseline gap-2.5">
                     <span className="group/item relative inline-grid cursor-default select-none items-baseline text-lg tracking-tight sm:text-xl md:text-2xl md:leading-snug">
-                      {/* 1. Layout anchor: locks exact width/height so siblings never shift */}
-                      <span
-                        aria-hidden
-                        className="invisible col-start-1 row-start-1 font-display"
-                      >
+                      <span aria-hidden className="invisible col-start-1 row-start-1 font-display">
                         {s}
                       </span>
-
-                      {/* 2. Default state: Display font */}
                       <span className="col-start-1 row-start-1 font-display text-foreground/90 transition-[opacity,transform] duration-300 ease-out group-hover/list:opacity-45 group-hover/item:!translate-y-[-2px] group-hover/item:!opacity-0">
                         {s}
                       </span>
-
-                      {/* 3. Hover state: Serif italic cross-fading in */}
                       <span
                         aria-hidden
                         className="col-start-1 row-start-1 translate-y-[2px] whitespace-nowrap font-serif italic text-foreground opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover/item:translate-y-0 group-hover/item:opacity-100"

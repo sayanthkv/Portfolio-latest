@@ -1,33 +1,12 @@
 import { useEffect } from "react";
 import Matter from "matter-js";
 
-interface PhysicsItem {
-  el: HTMLElement;
-  body: Matter.Body;
-  width: number;
-  height: number;
-  scale: number;
-  vortexAngle: number;
-  vortexRadius: number;
-  vortexSpin: number;
-}
-
-interface DrawnFloatingShape {
-  body: Matter.Body;
-  localPoints: { x: number; y: number }[];
-  color: string;
-}
-
-type Stage = "floating" | "vortex" | "drawing";
-type DrawTool = "pencil" | "hand";
-
-export function usePhysicsPlayground(active: boolean) {
+export function usePhysicsPlayground(active) {
   useEffect(() => {
     if (!active) return;
 
     const { Engine, Runner, Bodies, Composite, Events, Body, Query } = Matter;
 
-    // 1. Lock scroll on BOTH <html> and <body> so zero scrollbar appears on the right
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
     const prevUserSelect = document.body.style.userSelect;
@@ -39,12 +18,10 @@ export function usePhysicsPlayground(active: boolean) {
     const vh = document.documentElement.clientHeight;
     const center = { x: vw / 2, y: vh / 2 };
 
-    // 2. Zero-gravity Matter.js world
     const engine = Engine.create({
       gravity: { x: 0, y: 0, scale: 0 },
     });
 
-    // 3. Elastic viewport walls
     const wallThickness = 140;
     const topMargin = 84;
     const walls = [
@@ -71,17 +48,16 @@ export function usePhysicsPlayground(active: boolean) {
     ];
     Composite.add(engine.world, walls);
 
-    // 4. Measure Hero (#top) words & buttons, clone cleanly, and hide original Hero foreground
-    const heroRoot = document.querySelector("#top") as HTMLElement | null;
-    const heroForeground = heroRoot?.querySelector(".z-20") as HTMLElement | null;
+    const heroRoot = document.querySelector("#top");
+    const heroForeground = heroRoot?.querySelector(".z-20") ?? null;
     const prevForegroundOpacity = heroForeground?.style.opacity ?? "";
     const prevForegroundVisibility = heroForeground?.style.visibility ?? "";
 
-    const items: PhysicsItem[] = [];
-    const clonedElements: HTMLElement[] = [];
+    const items = [];
+    const clonedElements = [];
 
     if (heroRoot) {
-      const pillButtons = Array.from(heroRoot.querySelectorAll("a, button")) as HTMLElement[];
+      const pillButtons = Array.from(heroRoot.querySelectorAll("a, button"));
 
       const walker = document.createTreeWalker(heroRoot, NodeFilter.SHOW_TEXT, {
         acceptNode(node) {
@@ -101,22 +77,14 @@ export function usePhysicsPlayground(active: boolean) {
         },
       });
 
-      const textNodes: Text[] = [];
+      const textNodes = [];
       let current = walker.nextNode();
       while (current) {
-        textNodes.push(current as Text);
+        textNodes.push(current);
         current = walker.nextNode();
       }
 
-      interface MeasuredToken {
-        text: string;
-        rect: DOMRect;
-        computed: CSSStyleDeclaration;
-        isButton: boolean;
-        buttonEl?: HTMLElement;
-      }
-
-      const measuredTokens: MeasuredToken[] = [];
+      const measuredTokens = [];
 
       pillButtons.forEach((btn) => {
         const rect = btn.getBoundingClientRect();
@@ -138,7 +106,7 @@ export function usePhysicsPlayground(active: boolean) {
         const computed = window.getComputedStyle(parent);
         const raw = textNode.textContent || "";
         const wordRegex = /\S+/g;
-        let match: RegExpExecArray | null;
+        let match;
 
         while ((match = wordRegex.exec(raw)) !== null) {
           range.setStart(textNode, match.index);
@@ -161,10 +129,10 @@ export function usePhysicsPlayground(active: boolean) {
       }
 
       measuredTokens.forEach(({ text, rect, computed, isButton, buttonEl }) => {
-        let clone: HTMLElement;
+        let clone;
 
         if (isButton && buttonEl) {
-          clone = buttonEl.cloneNode(true) as HTMLElement;
+          clone = buttonEl.cloneNode(true);
           clone.removeAttribute("href");
         } else {
           clone = document.createElement("span");
@@ -243,7 +211,6 @@ export function usePhysicsPlayground(active: boolean) {
       });
     }
 
-    // 5. Full-screen interactive drag & draw layer
     const interactionLayer = document.createElement("div");
     interactionLayer.style.cssText = `
       position: fixed;
@@ -254,7 +221,6 @@ export function usePhysicsPlayground(active: boolean) {
     `;
     document.body.appendChild(interactionLayer);
 
-    // 6. Sketch Canvas
     const sketchCanvas = document.createElement("canvas");
     sketchCanvas.width = vw * window.devicePixelRatio;
     sketchCanvas.height = vh * window.devicePixelRatio;
@@ -267,10 +233,9 @@ export function usePhysicsPlayground(active: boolean) {
       pointer-events: none;
     `;
     document.body.appendChild(sketchCanvas);
-    const ctx = sketchCanvas.getContext("2d")!;
+    const ctx = sketchCanvas.getContext("2d");
     ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
 
-    // 7. Countdown Timer Pill (appears after 10s inactivity, counts 10 -> 0)
     const countdownBadge = document.createElement("div");
     countdownBadge.style.cssText = `
       position: fixed;
@@ -295,7 +260,6 @@ export function usePhysicsPlayground(active: boolean) {
     `;
     document.body.appendChild(countdownBadge);
 
-    // 8. Drawing Toolbar (Pencil, Hand, Clear)
     const toolbar = document.createElement("div");
     toolbar.style.cssText = `
       position: fixed;
@@ -314,7 +278,7 @@ export function usePhysicsPlayground(active: boolean) {
       box-shadow: 0 12px 32px rgba(0,0,0,0.65);
     `;
 
-    const makeToolBtn = (label: string, svgPath: string) => {
+    const makeToolBtn = (label, svgPath) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("aria-label", label);
@@ -347,15 +311,15 @@ export function usePhysicsPlayground(active: boolean) {
 
     const pencilBtn = makeToolBtn(
       "Pencil",
-      `<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>`
+      `<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>`,
     );
     const handBtn = makeToolBtn(
       "Hand",
-      `<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>`
+      `<path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>`,
     );
     const clearBtn = makeToolBtn(
       "Clear",
-      `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>`
+      `<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>`,
     );
 
     toolbar.appendChild(pencilBtn);
@@ -363,24 +327,22 @@ export function usePhysicsPlayground(active: boolean) {
     toolbar.appendChild(clearBtn);
     document.body.appendChild(toolbar);
 
-    // 9. Direct Pointer Dragging State (works on EVERY word, button & drawn shape)
-    let stage: Stage = "floating";
-    let activeTool: DrawTool = "pencil";
+    let stage = "floating";
+    let activeTool = "pencil";
     let lastActivityTime = performance.now();
 
-    let draggedBody: Matter.Body | null = null;
-    let dragPointerId: number | null = null;
+    let draggedBody = null;
+    let dragPointerId = null;
     let dragOffset = { x: 0, y: 0 };
     let pointerPos = { x: 0, y: 0 };
     let prevPointerPos = { x: 0, y: 0 };
 
-    // Drawing state
     let isDrawingStroke = false;
-    let drawPointerId: number | null = null;
-    let currentStrokePoints: { x: number; y: number }[] = [];
-    const floatingDrawings: DrawnFloatingShape[] = [];
+    let drawPointerId = null;
+    let currentStrokePoints = [];
+    const floatingDrawings = [];
 
-    const setActiveTool = (tool: DrawTool) => {
+    const setActiveTool = (tool) => {
       activeTool = tool;
       draggedBody = null;
       dragPointerId = null;
@@ -442,17 +404,15 @@ export function usePhysicsPlayground(active: boolean) {
       }
     };
 
-    // Hit-test helper: finds exact body under pointer, or closest body within 24px
-    const pickBodyAtPoint = (x: number, y: number, candidateBodies: Matter.Body[]): Matter.Body | null => {
+    const pickBodyAtPoint = (x, y, candidateBodies) => {
       const point = { x, y };
       const exactHits = Query.point(candidateBodies, point);
       if (exactHits.length > 0) {
-        const hit = exactHits[0]!;
+        const hit = exactHits[0];
         return hit.parent || hit;
       }
 
-      // Fallback proximity check (24px forgiveness radius)
-      let closest: Matter.Body | null = null;
+      let closest = null;
       let minDist = 24;
       for (let i = 0; i < candidateBodies.length; i++) {
         const b = candidateBodies[i];
@@ -466,15 +426,15 @@ export function usePhysicsPlayground(active: boolean) {
       return closest;
     };
 
-    const finalizeStrokeIntoFloatingBody = (rawPoints: { x: number; y: number }[]) => {
+    const finalizeStrokeIntoFloatingBody = (rawPoints) => {
       if (rawPoints.length < 2) return;
 
-      const parts: Matter.Body[] = [];
+      const parts = [];
       const strokeThickness = 14;
 
       for (let i = 0; i < rawPoints.length - 1; i++) {
-        const p1 = rawPoints[i]!;
-        const p2 = rawPoints[i + 1]!;
+        const p1 = rawPoints[i];
+        const p2 = rawPoints[i + 1];
         const dx = p2.x - p1.x;
         const dy = p2.y - p1.y;
         const len = Math.hypot(dx, dy);
@@ -520,11 +480,9 @@ export function usePhysicsPlayground(active: boolean) {
       });
     };
 
-    // 10. Unified Pointer Handlers for Dragging (Stage 1 + Hand Tool) & Drawing (Pencil Tool)
-    const onPointerDown = (e: PointerEvent) => {
+    const onPointerDown = (e) => {
       registerActivity();
 
-      // Stage 1: Floating words & buttons -> grab any body directly
       if (stage === "floating") {
         if (draggedBody) return;
         const bodies = items.map((item) => item.body);
@@ -544,7 +502,6 @@ export function usePhysicsPlayground(active: boolean) {
         return;
       }
 
-      // Stage 3: Drawing mode with Hand tool -> grab any floating sketch
       if (stage === "drawing" && activeTool === "hand") {
         if (draggedBody) return;
         const bodies = floatingDrawings.map((d) => d.body);
@@ -564,7 +521,6 @@ export function usePhysicsPlayground(active: boolean) {
         return;
       }
 
-      // Stage 3: Drawing mode with Pencil tool -> 1 continuous stroke
       if (stage === "drawing" && activeTool === "pencil") {
         if (isDrawingStroke) return;
         isDrawingStroke = true;
@@ -574,7 +530,7 @@ export function usePhysicsPlayground(active: boolean) {
       }
     };
 
-    const onPointerMove = (e: PointerEvent) => {
+    const onPointerMove = (e) => {
       registerActivity();
 
       if (draggedBody && e.pointerId === dragPointerId) {
@@ -597,11 +553,10 @@ export function usePhysicsPlayground(active: boolean) {
       }
     };
 
-    const onPointerUp = (e: PointerEvent) => {
+    const onPointerUp = (e) => {
       registerActivity();
 
       if (draggedBody && e.pointerId === dragPointerId) {
-        // Impart release throw velocity so flung elements glide across the tunnel
         const throwVx = Math.max(-18, Math.min(18, (pointerPos.x - prevPointerPos.x) * 0.65));
         const throwVy = Math.max(-18, Math.min(18, (pointerPos.y - prevPointerPos.y) * 0.65));
         Body.setVelocity(draggedBody, { x: throwVx, y: throwVy });
@@ -631,11 +586,9 @@ export function usePhysicsPlayground(active: boolean) {
     interactionLayer.addEventListener("pointerup", onPointerUp);
     interactionLayer.addEventListener("pointercancel", onPointerUp);
 
-    // 11. Physics update loop
     const maxStartRadius = Math.hypot(vw / 2, vh / 2);
 
     Events.on(engine, "beforeUpdate", () => {
-      // If user is actively dragging a body, smoothly lock/pull it to the cursor
       if (draggedBody) {
         const targetX = Math.max(24, Math.min(vw - 24, pointerPos.x + dragOffset.x));
         const targetY = Math.max(topMargin + 16, Math.min(vh - 24, pointerPos.y + dragOffset.y));
@@ -717,7 +670,6 @@ export function usePhysicsPlayground(active: boolean) {
       }
     });
 
-    // 12. Render loop
     const runner = Runner.create();
     let rafId = 0;
 
@@ -752,10 +704,10 @@ export function usePhysicsPlayground(active: boolean) {
           ctx.strokeStyle = shape.color;
 
           ctx.beginPath();
-          const first = shape.localPoints[0]!;
+          const first = shape.localPoints[0];
           ctx.moveTo(first.x, first.y);
           for (let j = 1; j < shape.localPoints.length; j++) {
-            const pt = shape.localPoints[j]!;
+            const pt = shape.localPoints[j];
             ctx.lineTo(pt.x, pt.y);
           }
           ctx.stroke();
@@ -774,10 +726,10 @@ export function usePhysicsPlayground(active: boolean) {
         ctx.shadowBlur = 14;
 
         ctx.beginPath();
-        const first = currentStrokePoints[0]!;
+        const first = currentStrokePoints[0];
         ctx.moveTo(first.x, first.y);
         for (let i = 1; i < currentStrokePoints.length; i++) {
-          const pt = currentStrokePoints[i]!;
+          const pt = currentStrokePoints[i];
           ctx.lineTo(pt.x, pt.y);
         }
         ctx.stroke();
@@ -790,7 +742,6 @@ export function usePhysicsPlayground(active: boolean) {
     Runner.run(runner, engine);
     rafId = requestAnimationFrame(renderLoop);
 
-    // 13. Cleanup when user clicks Reset
     return () => {
       cancelAnimationFrame(rafId);
       Runner.stop(runner);

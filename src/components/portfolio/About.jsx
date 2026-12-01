@@ -1,6 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import profilePhoto from "@/assets/sayanth-portrait.jpg"; // Place your photo in src/assets/
-import { profile, stackMarquee, aboutContent } from "@/data/portfolio";
+import profilePhoto from "@/assets/sayanth-portrait.jpg";
+import {
+  profile as defaultProfile,
+  stackMarquee as defaultStackMarquee,
+  aboutContent as defaultAboutContent,
+} from "@/data/portfolio";
 import { ImageReveal, LineReveal, Reveal, SectionLabel } from "./motion";
 
 const quickFacts = [
@@ -17,7 +21,7 @@ const quickFacts = [
   {
     label: "Primary Stack",
     value: "MongoDB, Express, React, Node.js",
-    detail: "TypeScript, Tailwind CSS & REST APIs",
+    detail: "JavaScript, Tailwind CSS & REST APIs",
   },
   {
     label: "Engineering Focus",
@@ -26,7 +30,11 @@ const quickFacts = [
   },
 ];
 
-export function About() {
+export function About({
+  profile = defaultProfile,
+  stackMarquee = defaultStackMarquee,
+  aboutContent = defaultAboutContent,
+}) {
   return (
     <section id="about" className="w-full px-6 pb-20 pt-24 sm:px-10 md:px-14 md:pb-28 md:pt-36 lg:px-20">
       <div className="grid gap-10 lg:grid-cols-12">
@@ -48,7 +56,7 @@ export function About() {
       </div>
 
       <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12 md:gap-12">
-        {/* Left Column: Your Portrait Photo */}
+        {/* Left Column: Portrait Photo */}
         <div className="md:col-span-6 lg:col-span-5">
           <ImageReveal className="rounded-2xl bg-secondary">
             <img
@@ -67,24 +75,13 @@ export function About() {
         {/* Right Column: Bio + Structured Quick Facts Grid + Links */}
         <Reveal className="flex flex-col justify-between md:col-span-6 lg:col-span-6 lg:col-start-7" delay={0.15}>
           <div className="space-y-4 text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">
-            <p className="font-medium text-foreground">
-              {aboutContent.foundation[0]}
-            </p>
-            <p>
-              {aboutContent.foundation[1]}
-            </p>
-            <p>
-              {aboutContent.foundation[2]}
-            </p>
-            <p>
-              {aboutContent.foundation[3]}
-            </p>
-            <p>
-              {aboutContent.foundation[4]}
-            </p>
+            <p className="font-medium text-foreground">{aboutContent.foundation[0]}</p>
+            <p>{aboutContent.foundation[1]}</p>
+            <p>{aboutContent.foundation[2]}</p>
+            <p>{aboutContent.foundation[3]}</p>
+            <p>{aboutContent.foundation[4]}</p>
           </div>
 
-          {/* Structured 2x2 Snapshot Grid filling the lower space */}
           <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-6 border-t border-foreground/10 pt-8 sm:grid-cols-2">
             {quickFacts.map((fact) => (
               <div key={fact.label}>
@@ -94,9 +91,7 @@ export function About() {
                 <p className="mt-1.5 font-display text-base font-medium text-foreground">
                   {fact.value}
                 </p>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  {fact.detail}
-                </p>
+                <p className="mt-0.5 text-xs text-muted-foreground">{fact.detail}</p>
               </div>
             ))}
           </div>

@@ -6,15 +6,19 @@ import {
   Github,
   Plus,
 } from "lucide-react";
-import { archiveProjects, projects, type Project, type ProjectTier } from "@/data/portfolio";
+import {
+  archiveProjects as defaultArchiveProjects,
+  projects as defaultProjects,
+} from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 import { LineReveal, Reveal, SectionLabel } from "./motion";
 import { FlagshipVisual, EditorialProjectVisual } from "./ProjectVisual";
 
-type TierFilter = "All" | ProjectTier;
-
-export function Projects() {
-  const [tierFilter, setTierFilter] = useState<TierFilter>("All");
+export function Projects({
+  projects = defaultProjects,
+  archiveProjects = defaultArchiveProjects,
+}) {
+  const [tierFilter, setTierFilter] = useState("All");
   const [showMoreProjects, setShowMoreProjects] = useState(false);
 
   const flagshipCount = projects.filter((p) => p.tier === "Flagship").length;
@@ -31,7 +35,7 @@ export function Projects() {
 
   const showArchiveList = tierFilter === "All" || tierFilter === "Archive";
 
-  const filterTabs: { id: TierFilter; label: string; count: number }[] = [
+  const filterTabs = [
     { id: "All", label: "All Projects", count: totalCount },
     { id: "Flagship", label: "Flagship", count: flagshipCount },
     { id: "Core", label: "Core", count: coreCount },
@@ -48,7 +52,7 @@ export function Projects() {
         <div className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-12 md:pb-16">
           <Reveal className="md:col-span-3 md:pt-3">
             <SectionLabel>Projects</SectionLabel>
-            <p className="mt-2 font-mono text-xs text-muted-foreground">
+            <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">
               Flagship · Core · Archive
             </p>
           </Reveal>
@@ -110,7 +114,7 @@ export function Projects() {
           </div>
         </div>
 
-        {/* Featured Projects List: Flagship full-width + Core 3-column bento grid */}
+        {/* Featured Projects List */}
         {(() => {
           const flagshipProjects = visibleProjects.filter((p) => p.tier === "Flagship");
           const coreProjects = visibleProjects.filter((p) => p.tier === "Core");
@@ -152,7 +156,7 @@ export function Projects() {
           );
         })()}
 
-        {/* More Projects (Simple Heading + Toggle Button) */}
+        {/* More Projects */}
         {showArchiveList && (
           <div className="border-t border-foreground/15 pt-12 md:pt-16">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -206,26 +210,17 @@ export function Projects() {
   );
 }
 
-type DetailTab = "overview" | "architecture" | "portals";
+function BalancedProjectEntry({ project, reversed = false }) {
+  const [activeTab, setActiveTab] = useState("overview");
 
-function BalancedProjectEntry({
-  project,
-  reversed = false,
-}: {
-  project: Project;
-  reversed?: boolean;
-}) {
-  const [activeTab, setActiveTab] = useState<DetailTab>("overview");
-
-  const tabs: { id: DetailTab; label: string }[] = [
+  const tabs = [
     { id: "overview", label: "Overview" },
     { id: "architecture", label: "Architecture" },
-    ...(project.portals ? [{ id: "portals" as const, label: `Portals (${project.portals.length})` }] : []),
+    ...(project.portals ? [{ id: "portals", label: `Portals (${project.portals.length})` }] : []),
   ];
 
   return (
     <article aria-labelledby={`${project.id}-title`} className="py-12 md:py-24">
-      {/* Full-Width Project Header Row */}
       <Reveal className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end md:pb-10">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
@@ -258,8 +253,7 @@ function BalancedProjectEntry({
           </div>
         </div>
 
-        {/* Action Buttons aligned right in header */}
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
           {project.links.map((l) => {
             const isPrimary = l.label.trim().toLowerCase() === "live demo";
             const isGithub = l.label.trim().toLowerCase().includes("github");
@@ -287,9 +281,7 @@ function BalancedProjectEntry({
         </div>
       </Reveal>
 
-      {/* Balanced 12-Column Split: Browser Preview + Interactive Details Side-by-Side */}
       <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-        {/* Browser Visual Column (7 cols) */}
         <Reveal
           className={cn(
             "lg:col-span-7",
@@ -303,7 +295,6 @@ function BalancedProjectEntry({
           )}
         </Reveal>
 
-        {/* Details, Tabs & Tech Stack Column (5 cols) */}
         <Reveal
           delay={0.1}
           className={cn(
@@ -311,7 +302,6 @@ function BalancedProjectEntry({
             reversed ? "lg:order-1" : "lg:order-2",
           )}
         >
-          {/* Tab Switcher */}
           <div className="border-b border-foreground/12">
             <div className="flex gap-4 overflow-x-auto sm:gap-6" role="tablist" aria-label={`${project.title} details`}>
               {tabs.map((tab) => {
@@ -324,7 +314,7 @@ function BalancedProjectEntry({
                     aria-selected={active}
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      "relative pb-3 label-caps text-[0.65rem] tracking-[0.16em] transition-colors",
+                      "relative shrink-0 pb-3 label-caps text-[0.65rem] tracking-[0.16em] transition-colors",
                       active
                         ? "font-semibold text-foreground"
                         : "text-muted-foreground hover:text-foreground",
@@ -343,7 +333,6 @@ function BalancedProjectEntry({
             </div>
           </div>
 
-          {/* Active Tab Content */}
           <div className="pt-5">
             {activeTab === "overview" && (
               <div className="space-y-4">
@@ -428,7 +417,6 @@ function BalancedProjectEntry({
             )}
           </div>
 
-          {/* Tech Stack Footer inside Right Column */}
           <div className="mt-6 border-t border-foreground/10 pt-4">
             <span className="label-caps block text-[0.58rem] tracking-[0.18em] text-muted-foreground">
               Stack
@@ -450,13 +438,12 @@ function BalancedProjectEntry({
   );
 }
 
-function CoreProjectCard({ project }: { project: Project }) {
-  const [tab, setTab] = useState<"overview" | "architecture">("overview");
+function CoreProjectCard({ project }) {
+  const [tab, setTab] = useState("overview");
 
   return (
     <Reveal className="flex h-full flex-col justify-between rounded-2xl border border-foreground/12 bg-card p-5 transition-colors hover:border-foreground/25 sm:p-6">
       <div>
-        {/* Top Meta Row */}
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
@@ -486,7 +473,6 @@ function CoreProjectCard({ project }: { project: Project }) {
           </div>
         </div>
 
-        {/* Title & Subtitle (fixed height so all cards align horizontally) */}
         <div className="mt-4 min-h-[3.75rem]">
           <h3 className="truncate font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
             {project.title}
@@ -496,14 +482,12 @@ function CoreProjectCard({ project }: { project: Project }) {
           </p>
         </div>
 
-        {/* Compact Preview */}
         <div className="mt-4">
           <EditorialProjectVisual project={project} />
         </div>
 
-        {/* Compact Tab Switcher */}
         <div className="mt-5 flex gap-5 border-b border-foreground/10">
-          {(["overview", "architecture"] as const).map((id) => {
+          {["overview", "architecture"].map((id) => {
             const active = tab === id;
             return (
               <button
@@ -545,7 +529,6 @@ function CoreProjectCard({ project }: { project: Project }) {
         </div>
       </div>
 
-      {/* Stack Pills */}
       <ul className="mt-5 flex flex-wrap gap-1.5 border-t border-foreground/10 pt-4" aria-label="Technologies">
         {project.technologies.map((t) => (
           <li

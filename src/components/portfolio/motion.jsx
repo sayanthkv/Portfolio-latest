@@ -1,8 +1,7 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+const ease = [0.22, 1, 0.36, 1];
 
 /** Fades and lifts content into view once. */
 export function Reveal({
@@ -11,12 +10,6 @@ export function Reveal({
   delay = 0,
   y = 28,
   as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  delay?: number;
-  y?: number;
-  as?: "div" | "li";
 }) {
   const reduce = useReducedMotion();
   const Comp = as === "li" ? motion.li : motion.div;
@@ -33,10 +26,12 @@ export function Reveal({
   );
 }
 
-const lineVariants: Variants = {
+const lineVariants = {
   hidden: { y: "110%" },
-  show: (i: number) => ({ y: "0%", transition: { duration: 1, ease, delay: i * 0.09 } }),
+  show: (i) => ({ y: "0%", transition: { duration: 1, ease, delay: i * 0.09 } }),
 };
+
+const motionTags = { h1: motion.h1, h2: motion.h2, h3: motion.h3, p: motion.p };
 
 /** Reveals each line of a headline from behind a mask. */
 export function LineReveal({
@@ -46,17 +41,9 @@ export function LineReveal({
   as = "h2",
   animateOnMount = false,
   baseDelay = 0,
-}: {
-  lines: ReactNode[];
-  className?: string;
-  lineClassName?: string;
-  as?: "h1" | "h2" | "h3" | "p";
-  animateOnMount?: boolean;
-  baseDelay?: number;
 }) {
   const reduce = useReducedMotion();
   const Tag = motionTags[as];
-  // The trigger lives on the (unclipped) heading; masked lines inherit the variant.
   const trigger = animateOnMount
     ? { animate: "show" }
     : { whileInView: "show", viewport: { once: true, margin: "-60px" } };
@@ -73,16 +60,8 @@ export function LineReveal({
   );
 }
 
-const motionTags = { h1: motion.h1, h2: motion.h2, h3: motion.h3, p: motion.p };
-
 /** Image that unveils with a clip-path wipe and slight zoom-out. */
-export function ImageReveal({
-  className,
-  children,
-}: {
-  className?: string;
-  children: ReactNode;
-}) {
+export function ImageReveal({ className, children }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -97,10 +76,10 @@ export function ImageReveal({
   );
 }
 
-export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
+export function SectionLabel({ children, className }) {
   return (
     <p className={cn("label-caps flex items-center gap-2 text-muted-foreground", className)}>
-      <span className="inline-block size-2 rounded-full border border-current" aria-hidden />
+      <span className="inline-block size-1.5 rounded-full bg-foreground" aria-hidden />
       {children}
     </p>
   );

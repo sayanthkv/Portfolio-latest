@@ -158,9 +158,9 @@ void main() {
   outColor = vec4(mapped, max(mapped.r, max(mapped.g, mapped.b)));
 }`;
 
-const clamp = (value: number, min: number, max: number): number => Math.min(max, Math.max(min, value));
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-const compile = (gl: WebGL2RenderingContext, type: number, source: string): WebGLShader | null => {
+const compile = (gl, type, source) => {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
@@ -171,12 +171,7 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string): WebG
   return null;
 };
 
-interface LinkedProgram {
-  program: WebGLProgram;
-  uniforms: Record<string, WebGLUniformLocation | null>;
-}
-
-const link = (gl: WebGL2RenderingContext): LinkedProgram | null => {
+const link = (gl) => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, FRAGMENT);
   const program = gl.createProgram();
@@ -192,7 +187,7 @@ const link = (gl: WebGL2RenderingContext): LinkedProgram | null => {
     gl.deleteProgram(program);
     return null;
   }
-  const uniforms: Record<string, WebGLUniformLocation | null> = {};
+  const uniforms = {};
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
@@ -201,47 +196,7 @@ const link = (gl: WebGL2RenderingContext): LinkedProgram | null => {
   return { program, uniforms };
 };
 
-export interface LightTunnelProps extends React.HTMLAttributes<HTMLDivElement> {
-  cableColor?: string;
-  pulseColor?: string;
-  tunnelColor?: string;
-  tunnelOpacity?: number;
-  speed?: number;
-  flowDirection?: 'inward' | 'outward';
-  pulseSpeed?: number;
-  pulseLength?: number;
-  pulseBlend?: number;
-  pulseWidth?: number;
-  pulseDensity?: number;
-  cableCount?: number;
-  thickness?: number;
-  rimWidth?: number;
-  waviness?: number;
-  sway?: number;
-  bend?: number;
-  size?: number;
-  centerX?: number;
-  centerY?: number;
-  glow?: number;
-  fadeNear?: number;
-  fadeFar?: number;
-  brightness?: number;
-  colorVariance?: boolean;
-  grain?: boolean;
-  grainIntensity?: number;
-  opacity?: number;
-  mouseInteraction?: boolean;
-  mouseStrength?: number;
-  clickSurge?: boolean;
-  intro?: boolean;
-  variation?: number;
-  lightMode?: boolean;
-  dpr?: number;
-  className?: string;
-  style?: React.CSSProperties;
-}
-
-export const LightTunnel: React.FC<LightTunnelProps> = ({
+export const LightTunnel = ({
   cableColor = '#ffffff',
   pulseColor = '#ffffff',
   tunnelColor = '#ffffff',
@@ -281,9 +236,9 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
   style,
   ...rest
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const wakeRef = useRef<(() => void) | null>(null);
+  const containerRef = useRef(null);
+  const canvasRef = useRef(null);
+  const wakeRef = useRef(null);
 
   const settings = {
     cableColor,
@@ -320,7 +275,7 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
     intro,
     variation,
     lightMode,
-    dpr
+    dpr,
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -333,7 +288,7 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
     });
     if (!container || !canvas || !gl) {
       if (!gl) console.error('LightTunnel: WebGL2 is not supported or disabled in this browser.');
@@ -353,11 +308,11 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const cache = new Map<string, number[]>();
-    const parse = (value: string, fallback: number[]): number[] => {
+    const cache = new Map();
+    const parse = (value, fallback) => {
       if (!value) return fallback;
       const key = String(value);
-      if (cache.has(key)) return cache.get(key)!;
+      if (cache.has(key)) return cache.get(key);
       let rgb = fallback;
       if (probe) {
         probe.clearRect(0, 0, 1, 1);
@@ -436,7 +391,7 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
-    const frame = (now: number) => {
+    const frame = (now) => {
       raf = 0;
       if (!visible || document.hidden) return;
       const s = settingsRef.current;
@@ -453,11 +408,11 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
       const reach = s.mouseStrength * 2.5;
       const target = engaged ? [pointer.x * reach, pointer.y * reach] : [0, 0];
       const follow = 1 - Math.exp(-dt / 0.6);
-      steer.x += (target[0]! - steer.x) * follow;
-      steer.y += (target[1]! - steer.y) * follow;
+      steer.x += (target[0] - steer.x) * follow;
+      steer.y += (target[1] - steer.y) * follow;
 
       render();
-      const settled = Math.abs(target[0]! - steer.x) < 0.0005 && Math.abs(target[1]! - steer.y) < 0.0005;
+      const settled = Math.abs(target[0] - steer.x) < 0.0005 && Math.abs(target[1] - steer.y) < 0.0005;
       const busy = motion > 0 || !settled || reveal < 1 || surge.age < 2.4;
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;
@@ -478,7 +433,7 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
       wake();
     };
 
-    const locate = (event: PointerEvent) => {
+    const locate = (event) => {
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
@@ -488,19 +443,19 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
       pointer.y = (rect.height / 2 - y) / Math.max(1, scale);
     };
 
-    const onPointerMove = (event: PointerEvent) => {
+    const onPointerMove = (event) => {
       locate(event);
       wake();
     };
 
-    const onPointerDown = (event: PointerEvent) => {
+    const onPointerDown = (event) => {
       locate(event);
       if (!pointer.inside || !settingsRef.current.clickSurge || reduce) return;
       surge.age = 0;
       wake();
     };
 
-    const onPointerUp = (event: PointerEvent) => {
+    const onPointerUp = (event) => {
       if (event.pointerType !== 'mouse') pointer.inside = false;
     };
 
@@ -515,8 +470,8 @@ export const LightTunnel: React.FC<LightTunnelProps> = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
       if (visible) {
         last = 0;
         wake();

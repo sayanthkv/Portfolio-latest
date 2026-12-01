@@ -4,13 +4,12 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import engineeringImage from "@/assets/engineering-system.jpg";
-import { architecturePractices } from "@/data/portfolio";
+import { architecturePractices as defaultPractices } from "@/data/portfolio";
 import { ImageReveal, LineReveal, Reveal } from "./motion";
 
-export function Engineering() {
-  const sectionRef = useRef<HTMLElement>(null);
+export function Engineering({ architecturePractices = defaultPractices }) {
+  const sectionRef = useRef(null);
 
-  // Track scroll progress across the right-hand list to drive a subtle progress bar
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
@@ -43,9 +42,8 @@ export function Engineering() {
           />
         </div>
 
-        {/* Sticky Split Layout: Left stays pinned until all 6 points scroll through */}
+        {/* Sticky Split Layout */}
         <div className="mt-16 grid items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
-          {/* Pinned Left Column */}
           <div className="md:sticky md:top-28 md:col-span-5 lg:col-span-4">
             <ImageReveal className="rounded-2xl bg-ink-raised">
               <img
@@ -73,7 +71,6 @@ export function Engineering() {
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </a>
 
-              {/* Live Scroll Progress Indicator */}
               <div className="hidden items-center gap-2.5 md:flex">
                 <span className="font-mono text-[0.65rem] text-ink-muted">01 — 06</span>
                 <div className="relative h-8 w-[2px] overflow-hidden rounded-full bg-ink-border">
@@ -86,7 +83,6 @@ export function Engineering() {
             </div>
           </div>
 
-          {/* Scrolling Right Column (All 6 Architectural Practices) */}
           <ol className="space-y-6 md:col-span-7 md:pb-12 lg:col-span-7 lg:col-start-6">
             {architecturePractices.map((practice, i) => (
               <Reveal
@@ -96,9 +92,7 @@ export function Engineering() {
                 className="group relative border-b border-ink-border/80 pb-10 pt-6 transition-colors last:border-b-0 last:pb-4"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-ink-muted">
-                    [{practice.number}]
-                  </span>
+                  <span className="font-mono text-xs text-ink-muted">[{practice.number}]</span>
                   <span className="label-caps text-[0.625rem] tracking-wider text-ink-muted">
                     {practice.domain}
                   </span>

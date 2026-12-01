@@ -1,30 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion";
-import { profile } from "@/data/portfolio";
+import { profile as defaultProfile } from "@/data/portfolio";
 
-interface LoaderProps {
-  onComplete: () => void;
-}
-
-export function Loader({ onComplete }: LoaderProps) {
+export function Loader({ onComplete, profile = defaultProfile }) {
   const [isExiting, setIsExiting] = useState(false);
-  const [status, setStatus] = useState<"Loading" | "Ready">("Loading");
+  const [status, setStatus] = useState("Loading");
 
-  const countRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
+  const countRef = useRef(null);
+  const barRef = useRef(null);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
 
   const progress = useMotionValue(0);
 
   useEffect(() => {
-    let holdTimer: ReturnType<typeof setTimeout>;
+    let holdTimer;
     let lastValue = -1;
 
-    // Single synchronized clock driving both digits and progress bar at native 60/120Hz
     const controls = animate(progress, 100, {
       duration: 1.4,
-      ease: [0.16, 1, 0.3, 1], // Ultra-silky expo/quintic deceleration
+      ease: [0.16, 1, 0.3, 1],
       onUpdate: (latest) => {
         const rounded = Math.round(latest);
         if (rounded !== lastValue && countRef.current) {
@@ -59,7 +54,7 @@ export function Loader({ onComplete }: LoaderProps) {
             opacity: 0,
             transition: {
               duration: 0.65,
-              delay: 0.15, // Let the counter fade out first, then melt the black veil
+              delay: 0.15,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
