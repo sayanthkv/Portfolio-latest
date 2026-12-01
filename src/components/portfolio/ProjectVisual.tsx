@@ -25,17 +25,17 @@ export function BrowserFrame({
 }) {
   return (
     <div className="overflow-hidden rounded-2xl border border-foreground/12 bg-card shadow-[0_24px_60px_-20px_rgba(0,0,0,0.14)]">
-      <div className="flex items-center justify-between border-b border-foreground/8 bg-secondary/80 px-4 py-2.5">
-        <div className="flex items-center gap-1.5">
+      <div className="flex items-center justify-between gap-2 border-b border-foreground/8 bg-secondary/80 px-3 py-2.5 sm:px-4">
+        <div className="flex shrink-0 items-center gap-1.5">
           <span className="size-2 rounded-full bg-foreground/25" />
           <span className="size-2 rounded-full bg-foreground/25" />
           <span className="size-2 rounded-full bg-foreground/25" />
         </div>
-        <div className="flex items-center gap-2 rounded-full border border-foreground/10 bg-background px-3.5 py-0.5 font-mono text-[0.625rem] text-muted-foreground">
-          <span className="size-1.5 rounded-full bg-emerald-500" />
-          <span className="max-w-[260px] truncate">{url || label}</span>
+        <div className="flex min-w-0 items-center gap-2 rounded-full border border-foreground/10 bg-background px-2.5 py-0.5 font-mono text-[0.6rem] text-muted-foreground sm:px-3.5 sm:text-[0.625rem]">
+          <span className="size-1.5 shrink-0 rounded-full bg-emerald-500" />
+          <span className="max-w-[140px] truncate sm:max-w-[260px]">{url || label}</span>
         </div>
-        <div className="w-8" />
+        <div className="w-4 shrink-0 sm:w-8" />
       </div>
       <div className="bg-background">{children}</div>
     </div>

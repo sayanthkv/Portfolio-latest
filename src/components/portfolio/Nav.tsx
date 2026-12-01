@@ -134,7 +134,7 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
                 aria-pressed={playMode}
                 title={playMode ? "Restore layout" : "Break gravity & drag elements"}
                 className={`
-                  label-caps inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[0.6rem] transition-all duration-300
+                  label-caps inline-flex h-9 items-center gap-1.5 rounded-full border px-2.5 sm:px-3.5 text-[0.6rem] transition-all duration-300
                   ${
                     playMode
                       ? "border-emerald-400/60 bg-emerald-400 text-ink shadow-[0_0_20px_rgba(52,211,153,0.45)]"
@@ -144,13 +144,13 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
               >
                 {playMode ? (
                   <>
-                    <RotateCcw className="size-3" strokeWidth={2} />
-                    <span>Reset</span>
+                    <RotateCcw className="size-3.5 sm:size-3" strokeWidth={2} />
+                    <span className="hidden sm:inline">Reset</span>
                   </>
                 ) : (
                   <>
-                    <Sparkles className="size-3 text-emerald-400" strokeWidth={1.8} />
-                    <span>Play Mode</span>
+                    <Sparkles className="size-3.5 sm:size-3 text-emerald-400" strokeWidth={1.8} />
+                    <span className="hidden sm:inline">Play Mode</span>
                   </>
                 )}
               </button>
@@ -180,7 +180,7 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[60] flex flex-col bg-background px-6 pb-10 pt-6 md:hidden"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-background px-6 pb-8 pt-6 md:hidden"
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -202,7 +202,7 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
                 <X className="size-5" strokeWidth={1.6} />
               </button>
             </div>
-            <ul className="mt-16 flex flex-col">
+            <ul className="mt-10 flex flex-col sm:mt-14">
               {navLinks.map((l, i) => (
                 <motion.li
                   key={l.href}
@@ -214,9 +214,9 @@ export function Nav({ playMode = false, onTogglePlayMode }: NavProps) {
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between py-4"
+                    className="flex items-baseline justify-between py-3.5 sm:py-4"
                   >
-                    <span className="font-display text-4xl tracking-tight">{l.label}</span>
+                    <span className="font-display text-3xl tracking-tight sm:text-4xl">{l.label}</span>
                     <span className="label-caps text-muted-foreground">0{i + 1}</span>
                   </a>
                 </motion.li>

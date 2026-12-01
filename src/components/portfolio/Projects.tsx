@@ -224,7 +224,7 @@ function BalancedProjectEntry({
   ];
 
   return (
-    <article aria-labelledby={`${project.id}-title`} className="py-16 md:py-24">
+    <article aria-labelledby={`${project.id}-title`} className="py-12 md:py-24">
       {/* Full-Width Project Header Row */}
       <Reveal className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end md:pb-10">
         <div>
@@ -313,7 +313,7 @@ function BalancedProjectEntry({
         >
           {/* Tab Switcher */}
           <div className="border-b border-foreground/12">
-            <div className="flex gap-6" role="tablist" aria-label={`${project.title} details`}>
+            <div className="flex gap-4 overflow-x-auto sm:gap-6" role="tablist" aria-label={`${project.title} details`}>
               {tabs.map((tab) => {
                 const active = activeTab === tab.id;
                 return (
@@ -457,7 +457,7 @@ function CoreProjectCard({ project }: { project: Project }) {
     <Reveal className="flex h-full flex-col justify-between rounded-2xl border border-foreground/12 bg-card p-5 transition-colors hover:border-foreground/25 sm:p-6">
       <div>
         {/* Top Meta Row */}
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
             <span className="label-caps rounded-full border border-foreground/15 px-2.5 py-0.5 text-[0.55rem] tracking-[0.14em] text-foreground">

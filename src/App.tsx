@@ -174,7 +174,7 @@ export default function App() {
         </div>
       )}
 
-      <div className={isLoading ? "h-screen overflow-hidden" : ""}>
+      <div className={isLoading ? "h-[100dvh] overflow-hidden" : ""}>
         <Nav playMode={playMode} onTogglePlayMode={handleTogglePlayMode} />
         <main>
           <Hero />

@@ -37,7 +37,7 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative isolate flex min-h-screen w-full flex-col overflow-hidden bg-ink text-on-image"
+      className="relative isolate flex min-h-[100dvh] w-full flex-col overflow-hidden bg-ink text-on-image"
     >
       {/* Interactive WebGL Light Tunnel background (Full Screen) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
@@ -79,7 +79,7 @@ export function Hero() {
       <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-ink/70 via-transparent to-transparent" />
 
       {/* Foreground Content (Full Width) */}
-      <div className="pointer-events-none relative z-20 flex w-full flex-1 flex-col justify-between px-6 pb-8 pt-28 sm:px-10 sm:pb-12 md:px-14 md:pt-32 lg:px-20">
+      <div className="pointer-events-none relative z-20 flex w-full flex-1 flex-col justify-between px-5 pb-6 pt-24 sm:px-10 sm:pb-12 sm:pt-28 md:px-14 md:pt-32 lg:px-20">
         {/* Top Metadata Row */}
         <motion.div
           initial={reduce ? false : { opacity: 0, y: -10 }}
