@@ -1,5 +1,6 @@
 import express from "express";
 import { ContactMessage } from "../models/ContactMessage.js";
+import { sendContactNotification } from "../utils/mailer.js";
 
 const router = express.Router();
 
@@ -19,6 +20,13 @@ router.post("/", async (req, res, next) => {
     }
 
     const saved = await ContactMessage.create({ name, email, message });
+
+    try {
+      await sendContactNotification({ name, email, message });
+    } catch (mailErr) {
+      console.error("Failed to send contact email notification:", mailErr.message);
+    }
+
     return res.status(201).json({
       ok: true,
       id: saved._id,
