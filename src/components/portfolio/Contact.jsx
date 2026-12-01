@@ -206,17 +206,18 @@ export function Contact({ profile = defaultProfile }) {
             </ul>
           </nav>
 
-          <p className="font-display text-[13vw] font-semibold leading-[0.82] tracking-[-0.04em] text-ink-foreground/90 sm:text-[9vw]">
-            {profile.wordmark}
-          </p>
+          <div className="space-y-1 text-xs text-ink-muted sm:text-right">
+            <p>© {year} {profile.name}. MERN Stack Developer.</p>
+            <p>Based in {profile.location}.</p>
+          </div>
         </div>
+      </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-2 border-t border-ink-border py-6 text-xs text-ink-muted sm:flex-row sm:items-center">
-          <span>
-            © {year} {profile.name} — MERN Stack Developer.
-          </span>
-          <span>{profile.location}</span>
-        </div>
+      {/* oversized closing wordmark, cropped at the bottom */}
+      <div aria-hidden className="mt-12 select-none overflow-hidden">
+        <p className="translate-y-[14%] whitespace-nowrap text-center font-display text-[15.5vw] font-semibold uppercase leading-[0.8] tracking-[-0.06em] text-ink-foreground">
+          Sayanth<span className="serif-em font-normal normal-case text-ink-muted">.kv</span>
+        </p>
       </div>
     </footer>
   );
