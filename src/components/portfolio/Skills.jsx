@@ -4,7 +4,7 @@ import { LineReveal, Reveal, SectionLabel } from "./motion";
 export function Skills({ skillGroups = defaultSkillGroups }) {
   return (
     <section id="skills" className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-36">
-      <div className="grid gap-8 md:grid-cols-12">
+      <div className="grid gap-8 text-center md:grid-cols-12 md:text-left">
         <div className="md:col-span-6">
           <Reveal>
             <SectionLabel>Technical Skills</SectionLabel>
@@ -15,7 +15,7 @@ export function Skills({ skillGroups = defaultSkillGroups }) {
           />
         </div>
         <Reveal className="md:col-span-5 md:col-start-8 md:self-end" delay={0.1}>
-          <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p className="mx-auto max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base md:mx-0">
             The frontend libraries, backend frameworks, databases, and architectural concepts
             I use to take practical ideas into reliable full-stack web products.
           </p>
@@ -25,15 +25,15 @@ export function Skills({ skillGroups = defaultSkillGroups }) {
       <div className="mt-14 border-t border-border md:mt-20">
         {skillGroups.map((g, gi) => (
           <Reveal key={g.label} delay={gi * 0.04}>
-            <div className="group/row grid gap-3 border-b border-border py-5 md:grid-cols-12 md:items-baseline md:py-6">
-              <div className="flex items-baseline gap-3 md:col-span-4">
+            <div className="group/row grid gap-3 border-b border-border py-5 text-center md:grid-cols-12 md:items-baseline md:py-6 md:text-left">
+              <div className="flex items-baseline justify-center gap-3 md:col-span-4 md:justify-start">
                 <span className="font-display text-xs text-muted-foreground transition-colors duration-300 group-hover/row:text-foreground">
                   {String(gi + 1).padStart(2, "0")}
                 </span>
                 <h3 className="label-caps text-foreground/90">{g.label}</h3>
               </div>
 
-              <ul className="group/list flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5 md:col-span-8">
+              <ul className="group/list flex flex-wrap items-baseline justify-center gap-x-2.5 gap-y-1.5 md:col-span-8 md:justify-start">
                 {g.items.map((s, i) => (
                   <li key={s} className="flex items-baseline gap-2.5">
                     <span className="group/item relative inline-grid cursor-default select-none items-baseline text-lg tracking-tight sm:text-xl md:text-2xl md:leading-snug">

@@ -5,7 +5,7 @@ export function Experience({ journey = defaultJourney }) {
   return (
     <section id="experience" className="w-full bg-secondary">
       <div className="grid w-full gap-14 px-6 py-24 sm:px-10 md:grid-cols-12 md:px-14 md:py-36 lg:px-20">
-        <div className="md:col-span-5">
+        <div className="text-center md:col-span-5 md:text-left">
           <div className="md:sticky md:top-32">
             <Reveal>
               <SectionLabel>Background &amp; Education</SectionLabel>
@@ -15,7 +15,7 @@ export function Experience({ journey = defaultJourney }) {
               lines={[<>Education &amp;</>, <span className="serif-em text-[1.12em]">experience.</span>]}
             />
             <Reveal delay={0.15}>
-              <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">
+              <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-muted-foreground md:mx-0">
                 Academic foundation in computer applications paired with hands-on internship
                 experience in full-stack MERN and front-end development.
               </p>
@@ -23,7 +23,7 @@ export function Experience({ journey = defaultJourney }) {
           </div>
         </div>
 
-        <ol className="relative border-l border-foreground/15 pl-6 sm:pl-8 md:col-span-7">
+        <ol className="relative text-center md:col-span-7 md:border-l md:border-foreground/15 md:pl-8 md:text-left">
           {journey.map((j, i) => (
             <Reveal
               as="li"
@@ -33,11 +33,11 @@ export function Experience({ journey = defaultJourney }) {
             >
               <span
                 aria-hidden
-                className="absolute -left-[29px] top-9 size-2.5 rounded-full border-2 border-secondary bg-foreground/40 transition-colors duration-300 group-first:top-3 group-hover:bg-foreground sm:-left-[37px]"
+                className="hidden md:block absolute -left-[37px] top-9 size-2.5 rounded-full border-2 border-secondary bg-foreground/40 transition-colors duration-300 group-first:top-3 group-hover:bg-foreground"
               />
               <span className="absolute -top-px left-0 h-px w-0 bg-foreground transition-all duration-700 group-first:hidden group-hover:w-full" />
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2 md:justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="label-caps text-xs font-semibold text-muted-foreground">
                     {j.kind}
@@ -59,7 +59,7 @@ export function Experience({ journey = defaultJourney }) {
                 {j.location && <>, {j.location}</>}
               </p>
               {j.description && (
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground md:mx-0">
                   {j.description}
                 </p>
               )}

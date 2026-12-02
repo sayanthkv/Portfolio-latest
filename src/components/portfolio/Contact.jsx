@@ -39,18 +39,18 @@ export function Contact({ profile = defaultProfile }) {
     <footer id="contact" className="w-full overflow-hidden bg-ink text-ink-foreground">
       <div className="w-full px-6 pt-24 sm:px-10 md:px-14 md:pt-36 lg:px-20">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="text-center lg:col-span-7 lg:text-left">
             <LineReveal
               as="h2"
               className="font-display text-[2.4rem] font-normal leading-[0.98] tracking-[-0.035em] sm:text-6xl md:text-7xl lg:text-[5rem]"
               lines={[<>Let&apos;s build</>, <span className="serif-em text-[1.1em]">something meaningful.</span>]}
             />
-            <Reveal className="mt-8 max-w-md" delay={0.15}>
+            <Reveal className="mx-auto mt-8 max-w-md lg:mx-0" delay={0.15}>
               <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
                 Seeking MERN Stack Developer opportunities, including junior developer positions and
                 internships. Let&apos;s discuss how I can contribute to your team.
               </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                 <a
                   href={`mailto:${profile.email}`}
                   className="group inline-flex items-center gap-2 rounded-full bg-ink-foreground px-5 py-3 label-caps text-[0.625rem] text-ink transition-transform duration-300 hover:-translate-y-0.5"
@@ -134,10 +134,10 @@ export function Contact({ profile = defaultProfile }) {
           </Reveal>
         </div>
 
-        <div className="mt-20 grid gap-10 border-t border-ink-border pt-10 sm:grid-cols-2 md:mt-28 md:grid-cols-4">
+        <div className="mt-20 grid gap-10 border-t border-ink-border pt-10 text-center sm:grid-cols-2 sm:text-left md:mt-28 md:grid-cols-4">
           <div>
             <p className="label-caps text-[0.6rem] text-ink-muted">Email</p>
-            <div className="mt-3 flex items-center gap-2.5">
+            <div className="mt-3 flex items-center justify-center gap-2.5 sm:justify-start">
               <a href={`mailto:${profile.email}`} className="break-all text-sm text-ink-foreground hover:underline">
                 {profile.email}
               </a>
@@ -159,7 +159,7 @@ export function Contact({ profile = defaultProfile }) {
           </div>
           <div>
             <p className="label-caps text-[0.6rem] text-ink-muted">Social Profiles</p>
-            <div className="mt-3 flex gap-2">
+            <div className="mt-3 flex justify-center gap-2 sm:justify-start">
               {[
                 { href: profile.linkedin, label: "LinkedIn", Icon: Linkedin },
                 { href: profile.github, label: "GitHub", Icon: Github },
@@ -183,7 +183,7 @@ export function Contact({ profile = defaultProfile }) {
             <a
               href={profile.resumePdf}
               download="Sayanth_KV_Resume.pdf"
-              className="group mt-3 inline-flex items-center gap-2 text-sm text-ink-foreground hover:underline"
+              className="group mt-3 inline-flex items-center justify-center gap-2 text-sm text-ink-foreground hover:underline sm:justify-start"
             >
               <FileText className="size-4 text-ink-muted" />
               Download Official PDF
@@ -192,7 +192,7 @@ export function Contact({ profile = defaultProfile }) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+        <div className="mt-16 flex flex-col items-center justify-between gap-8 text-center sm:flex-row sm:items-end sm:text-left">
           <nav aria-label="Footer">
             <p className="label-caps text-[0.6rem] text-ink-muted">Navigation</p>
             <ul className="mt-3 space-y-1.5 text-sm">

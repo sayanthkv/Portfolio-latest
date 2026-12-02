@@ -49,7 +49,7 @@ export function Projects({
     >
       <div className="w-full px-6 sm:px-10 md:px-14 lg:px-20">
         {/* Editorial Section Header */}
-        <div className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-12 md:pb-16">
+        <div className="grid gap-8 border-b border-foreground/15 pb-12 text-center md:grid-cols-12 md:pb-16 md:text-left">
           <Reveal className="min-w-0 md:col-span-3 md:pt-3">
             <SectionLabel>Projects</SectionLabel>
             <p className="mt-2 font-mono text-[0.65rem] text-muted-foreground">
@@ -69,7 +69,7 @@ export function Projects({
               ]}
             />
             <Reveal delay={0.15}>
-              <p className="mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base md:mx-0">
                 Production-grade MERN platforms, AI/RAG codebase intelligence tools, real-time
                 recruitment pipelines, and interactive WebGL engineering organized across Flagship,
                 Core, and Archive tiers.
@@ -79,7 +79,7 @@ export function Projects({
             {/* Tier Filter Pills */}
             <Reveal delay={0.2}>
               <div
-                className="mt-7 flex flex-wrap items-center gap-2"
+                className="mt-7 flex flex-wrap items-center justify-center gap-2 md:justify-start"
                 role="group"
                 aria-label="Filter projects by tier"
               >
@@ -140,7 +140,7 @@ export function Projects({
                     flagshipProjects.length > 0 && "border-t border-foreground/15",
                   )}
                 >
-                  <div className="mb-8 flex items-center justify-between">
+                  <div className="mb-8 flex items-center justify-center md:justify-between">
                     <span className="label-caps text-[0.625rem] tracking-[0.2em] text-muted-foreground">
                       Core Engineering Builds ({coreProjects.length})
                     </span>
@@ -159,7 +159,7 @@ export function Projects({
         {/* More Projects */}
         {showArchiveList && (
           <div className="border-t border-foreground/15 pt-12 md:pt-16">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-center sm:justify-between sm:text-left">
               <h3 className="font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
                 More Projects
               </h3>
@@ -221,9 +221,9 @@ function BalancedProjectEntry({ project, reversed = false }) {
 
   return (
     <article aria-labelledby={`${project.id}-title`} className="py-12 md:py-24">
-      <Reveal className="flex flex-col justify-between gap-6 pb-8 md:flex-row md:items-end md:pb-10">
+      <Reveal className="flex flex-col items-center justify-between gap-6 pb-8 text-center md:flex-row md:items-end md:pb-10 md:text-left">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
             <span className="font-mono text-xs text-muted-foreground">[{project.number}]</span>
             <span
               className={cn(
@@ -240,7 +240,7 @@ function BalancedProjectEntry({ project, reversed = false }) {
             </span>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          <div className="mt-3 flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1 md:justify-start">
             <h3
               id={`${project.id}-title`}
               className="font-display text-4xl font-semibold tracking-[-0.035em] text-foreground sm:text-5xl md:text-6xl"
@@ -253,7 +253,7 @@ function BalancedProjectEntry({ project, reversed = false }) {
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-2.5 md:justify-start">
           {project.links.map((l) => {
             const isPrimary = l.label.trim().toLowerCase() === "live demo";
             const isGithub = l.label.trim().toLowerCase().includes("github");
@@ -417,11 +417,11 @@ function BalancedProjectEntry({ project, reversed = false }) {
             )}
           </div>
 
-          <div className="mt-6 border-t border-foreground/10 pt-4">
+          <div className="mt-6 border-t border-foreground/10 pt-4 text-center md:text-left">
             <span className="label-caps block text-[0.58rem] tracking-[0.18em] text-muted-foreground">
               Stack
             </span>
-            <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Technologies">
+            <ul className="mt-2.5 flex flex-wrap justify-center gap-1.5 md:justify-start" aria-label="Technologies">
               {project.technologies.map((t) => (
                 <li
                   key={t}

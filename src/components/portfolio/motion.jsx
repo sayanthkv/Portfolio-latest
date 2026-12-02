@@ -78,7 +78,7 @@ export function ImageReveal({ className, children }) {
 
 export function SectionLabel({ children, className }) {
   return (
-    <p className={cn("label-caps flex items-center gap-2 text-muted-foreground", className)}>
+    <p className={cn("label-caps flex items-center justify-center gap-2 text-muted-foreground md:justify-start", className)}>
       <span className="inline-block size-1.5 rounded-full bg-foreground" aria-hidden />
       {children}
     </p>

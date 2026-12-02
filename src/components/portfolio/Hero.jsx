@@ -85,7 +85,7 @@ export function Hero({ profile = defaultProfile }) {
           initial={reduce ? false : { opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.15 }}
-          className="pointer-events-auto flex flex-wrap items-center justify-between gap-4 text-on-image/70"
+          className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 text-on-image/70 sm:justify-between sm:gap-4"
         >
           <span className="label-caps text-[0.625rem] tracking-[0.16em]">
             Based in {profile.location}
@@ -130,7 +130,7 @@ export function Hero({ profile = defaultProfile }) {
 
         {/* Bottom Row: Statement Headline + Bio/CTA Card */}
         <div className="grid items-end gap-8 lg:grid-cols-12">
-          <div className="pointer-events-auto lg:col-span-8">
+          <div className="pointer-events-auto text-center lg:col-span-8 lg:text-left">
             <LineReveal
               as="h1"
               animateOnMount
@@ -151,12 +151,12 @@ export function Hero({ profile = defaultProfile }) {
             transition={{ duration: 0.9, ease, delay: 0.5 }}
             className="pointer-events-auto lg:col-span-4 lg:justify-self-end"
           >
-            <div className="max-w-sm rounded-2xl border border-on-image/15 bg-ink/50 p-5 backdrop-blur-[6px]">
+            <div className="mx-auto max-w-sm rounded-2xl border border-on-image/15 bg-ink/50 p-5 text-center backdrop-blur-[6px] lg:mx-0 lg:text-left">
               <p className="text-sm leading-relaxed text-on-image/90">
                 BCA graduate &amp; MERN Stack Developer building full-stack web applications with
                 clean interfaces, reliable backend systems, and database integrity.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-2">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
                 <a
                   href="#projects"
                   className="label-caps group inline-flex items-center gap-2 rounded-full bg-on-image px-4 py-2.5 text-[0.625rem] text-ink transition-transform duration-300 hover:-translate-y-0.5"

@@ -25,9 +25,9 @@ export function Engineering({ architecturePractices = defaultPractices }) {
     >
       <div className="w-full px-6 py-24 sm:px-10 md:px-14 md:py-36 lg:px-20">
         {/* Section Heading */}
-        <div className="grid gap-8 md:grid-cols-12">
+        <div className="grid gap-8 text-center md:grid-cols-12 md:text-left">
           <Reveal className="md:col-span-3">
-            <p className="label-caps flex items-center gap-2 text-ink-muted">
+            <p className="label-caps flex items-center justify-center gap-2 text-ink-muted md:justify-start">
               <span className="inline-block size-2 rounded-full border border-current" aria-hidden />
               System Architecture
             </p>
@@ -44,7 +44,7 @@ export function Engineering({ architecturePractices = defaultPractices }) {
 
         {/* Sticky Split Layout */}
         <div className="mt-16 grid items-start gap-12 md:mt-24 md:grid-cols-12 md:gap-10">
-          <div className="md:sticky md:top-28 md:col-span-5 lg:col-span-4">
+          <div className="text-center md:sticky md:top-28 md:col-span-5 md:text-left lg:col-span-4">
             <ImageReveal className="rounded-2xl bg-ink-raised">
               <img
                 src={engineeringImage}
@@ -57,12 +57,12 @@ export function Engineering({ architecturePractices = defaultPractices }) {
               />
             </ImageReveal>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink-muted">
+            <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-ink-muted md:mx-0">
               Engineering beyond basic UI: addressing data integrity, concurrency limits,
               security boundaries, and real-world system resilience.
             </p>
 
-            <div className="mt-6 flex items-center justify-between gap-4">
+            <div className="mt-6 flex items-center justify-center gap-4 md:justify-between">
               <a
                 href="#projects"
                 className="group inline-flex items-center gap-2 text-sm text-ink-foreground hover:underline"
@@ -89,9 +89,9 @@ export function Engineering({ architecturePractices = defaultPractices }) {
                 as="li"
                 key={practice.title}
                 delay={i * 0.04}
-                className="group relative border-b border-ink-border/80 pb-10 pt-6 transition-colors last:border-b-0 last:pb-4"
+                className="group relative border-b border-ink-border/80 pb-10 pt-6 text-center transition-colors last:border-b-0 last:pb-4 md:text-left"
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-center gap-3 md:justify-between">
                   <span className="font-mono text-xs text-ink-muted">[{practice.number}]</span>
                   <span className="label-caps text-[0.625rem] tracking-wider text-ink-muted">
                     {practice.domain}
@@ -106,7 +106,7 @@ export function Engineering({ architecturePractices = defaultPractices }) {
                   {practice.summary}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-4 flex flex-wrap justify-center gap-1.5 md:justify-start">
                   {practice.highlights.map((h) => (
                     <span
                       key={h}

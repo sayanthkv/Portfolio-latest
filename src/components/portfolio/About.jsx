@@ -42,7 +42,7 @@ export function About({
           <SectionLabel>About me</SectionLabel>
         </Reveal>
         <LineReveal
-          className="font-display text-[2rem] font-normal leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:col-span-9 lg:text-right lg:text-[3.6rem]"
+          className="text-center font-display text-[2rem] font-normal leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:col-span-9 lg:text-right lg:text-[3.6rem]"
           lines={[
             <>“I don&apos;t just build applications.</>,
             <>
@@ -69,11 +69,11 @@ export function About({
               className="aspect-[4/5] w-full object-cover object-top grayscale transition-transform duration-[1.6s] ease-out hover:scale-[1.03]"
             />
           </ImageReveal>
-          <p className="label-caps mt-3 text-muted-foreground">Fig. 01 — {profile.name}</p>
+          <p className="label-caps mt-3 text-center text-muted-foreground md:text-left">Fig. 01 — {profile.name}</p>
         </div>
 
         {/* Right Column: Bio + Structured Quick Facts Grid + Links */}
-        <Reveal className="flex flex-col justify-between md:col-span-6 lg:col-span-6 lg:col-start-7" delay={0.15}>
+        <Reveal className="flex flex-col justify-between text-center md:col-span-6 md:text-left lg:col-span-6 lg:col-start-7" delay={0.15}>
           <div className="space-y-4 text-[0.95rem] leading-relaxed text-muted-foreground md:text-base">
             <p className="font-medium text-foreground">{aboutContent.foundation[0]}</p>
             <p>{aboutContent.foundation[1]}</p>
@@ -96,7 +96,7 @@ export function About({
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t pt-6">
+          <div className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t pt-6 md:justify-start">
             <a
               href={profile.github}
               target="_blank"
