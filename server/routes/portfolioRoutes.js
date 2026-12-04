@@ -5,11 +5,11 @@ import { portfolioSeed } from "../seed/portfolioData.js";
 const router = express.Router();
 
 async function getOrSeedPortfolio() {
-  let doc = await Portfolio.findOne({ key: "main" }).lean();
-  if (!doc) {
-    doc = await Portfolio.create({ key: "main", ...portfolioSeed });
-    doc = doc.toObject();
-  }
+  const doc = await Portfolio.findOneAndUpdate(
+    { key: "main" },
+    { $set: { key: "main", ...portfolioSeed } },
+    { upsert: true, new: true },
+  ).lean();
   return doc;
 }
 
