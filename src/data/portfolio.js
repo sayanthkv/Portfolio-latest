@@ -33,7 +33,7 @@ export const projects = [
     subtitle: "Institutional Operations & Academic Workflow Platform.",
     type: "Multi-Role Learning & Student Management System",
     image: "/projects/softroniics-sms.png",
-    displayUrl: "softroniics-sms.internal",
+    displayUrl: "softroniicssms-client.vercel.app",
     overview:
       "Collaborative production-grade system built for Softroniics (Calicut) to manage institutional operations across branches, batches, and academic workflows.",
     description:
@@ -101,6 +101,7 @@ export const projects = [
       "Collaborative Production Engineering: Built as a multi-developer institutional platform for live Calicut branch operations.",
     ],
     links: [
+      { label: "Live Demo", href: "https://softroniicssms-client.vercel.app/", isExternal: true },
       { label: "GitHub", href: "https://github.com/sayanthkv", isExternal: true },
     ],
   },
